@@ -1,20 +1,27 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/sections/PageHeader";
-import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { Link } from "wouter";
+import { useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 // Reuse images
-import bananaImg from "@assets/generated_images/fresh_banana_tree.png";
-import bananaImg2 from "@assets/generated_images/banana_seedling.png";
-import potatoImg from "@assets/generated_images/healthy_potato_plant_close_up..png";
-import pineappleImg from "@assets/generated_images/healthy_pineapple_plant_close_up..png";
-import cassavaImg from "@assets/generated_images/cassava_plant.png";
-import pyrethrumImg from "@assets/generated_images/healthy_pyrethrum_flowers_close_up..png";
-import coffeeImg from "@assets/generated_images/fresh_coffee_plant.png";
-import roseflowerImg from "@assets/generated_images/rose_flower.png";
-import sweetpotatoImg from "@assets/generated_images/sweet_potato_vines.png";
+import bananaImg from "@assets/generated_images/optimized/fresh_banana_tree.jpg";
+import bananaImg2 from "@assets/generated_images/optimized/banana_seedling.jpg";
+import potatoImg from "@assets/generated_images/optimized/healthy_potato_plant_close_up..jpg";
+import pineappleImg from "@assets/generated_images/optimized/healthy_pineapple_plant_close_up..jpg";
+import cassavaImg from "@assets/generated_images/optimized/cassava_plant.jpg";
+import pyrethrumImg from "@assets/generated_images/optimized/healthy_pyrethrum_flowers_close_up..jpg";
+import coffeeImg from "@assets/generated_images/optimized/fresh_coffee_plant.jpg";
+import roseflowerImg from "@assets/generated_images/optimized/rose_flower.jpg";
+import sweetpotatoImg from "@assets/generated_images/optimized/sweet_potato_vines.jpg";
 
 export default function Crops() {
   const crops = [
@@ -124,6 +131,9 @@ export default function Crops() {
       ]
     }
   ];
+  const [selectedCrop, setSelectedCrop] = useState<(typeof crops)[number] | null>(
+    null
+  );
 
   return (
     <div className="min-h-screen bg-background flex flex-col font-sans">
@@ -147,93 +157,125 @@ export default function Crops() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {crops.map((crop, index) => (
-              <motion.article
-                key={crop.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                  {crop.isDoubleBanana ? (
-                    <div className="grid h-full grid-cols-2 gap-1">
-                      <img
-                        src={bananaImg2}
-                        alt="Tissue culture banana seedlings"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+          <Dialog
+            open={selectedCrop !== null}
+            onOpenChange={(open) => {
+              if (!open) setSelectedCrop(null);
+            }}
+          >
+            <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {crops.map((crop, index) => (
+                <article
+                  key={crop.id}
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                    {crop.isDoubleBanana ? (
+                      <div className="grid h-full grid-cols-2 gap-1">
+                        <img
+                          src={bananaImg2}
+                          alt="Tissue culture banana seedlings"
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "auto"}
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <img
+                          src={crop.image}
+                          alt="Banana plants growing in a field"
+                          loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "auto"}
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
+                    ) : (
                       <img
                         src={crop.image}
-                        alt="Banana plants growing in a field"
+                        alt={crop.name}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : "auto"}
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                    </div>
-                  ) : (
-                    <img
-                      src={crop.image}
-                      alt={crop.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
-                  <h2 className="mb-2 font-serif text-2xl font-bold text-primary">
-                    {crop.name}
-                  </h2>
-                  <p className="mb-5 leading-relaxed text-muted-foreground">
-                    {crop.description}
-                  </p>
-
-                  <div>
-                    <h3 className="mb-2 text-sm font-semibold text-foreground">
-                      Available varieties
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {crop.varieties.map((variety) => (
-                        <span
-                          key={variety}
-                          className="rounded-full border border-primary/10 bg-accent px-3 py-1 text-sm font-medium text-accent-foreground"
-                        >
-                          {variety}
-                        </span>
-                      ))}
-                    </div>
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                   </div>
 
-                  <details className="mt-5 border-t border-border pt-4">
-                    <summary className="cursor-pointer text-sm font-semibold text-primary transition-colors hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-                      View key benefits
-                    </summary>
-                    <ul className="mt-3 space-y-2">
-                      {crop.benefits.map((benefit) => (
-                        <li
-                          key={benefit}
-                          className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"
-                        >
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                          <span>{benefit}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h2 className="mb-2 font-serif text-2xl font-bold text-primary">
+                      {crop.name}
+                    </h2>
+                    <p className="mb-5 leading-relaxed text-muted-foreground">
+                      {crop.description}
+                    </p>
 
-                  <div className="mt-auto pt-6">
-                    <Link
-                      href="/contact"
-                      className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-primary px-8 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    <div>
+                      <h3 className="mb-2 text-sm font-semibold text-foreground">
+                        Available varieties
+                      </h3>
+                      <div className="flex flex-wrap gap-2">
+                        {crop.varieties.map((variety) => (
+                          <span
+                            key={variety}
+                            className="rounded-full border border-primary/10 bg-accent px-3 py-1 text-sm font-medium text-accent-foreground"
+                          >
+                            {variety}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label={`View benefits for ${crop.name}`}
+                      onClick={() => setSelectedCrop(crop)}
+                      className="mt-5 flex w-full items-center gap-2 border-t border-border py-4 text-left text-sm font-semibold text-primary transition-colors hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
-                      Order {crop.name}
-                    </Link>
+                      <Check className="h-4 w-4 shrink-0" />
+                      View key benefits
+                    </button>
+
+                    <div className="mt-auto pt-6">
+                      <Link
+                        href="/contact"
+                        className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-primary px-8 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      >
+                        Order {crop.name}
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+
+            <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl border-border bg-card p-6 sm:p-8">
+              {selectedCrop && (
+                <>
+                  <DialogHeader className="pr-8">
+                    <DialogTitle className="font-serif text-2xl font-bold text-primary">
+                      {selectedCrop.name} benefits
+                    </DialogTitle>
+                    <DialogDescription>
+                      Key benefits of this crop’s planting materials.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <ul className="space-y-3">
+                    {selectedCrop.benefits.map((benefit) => (
+                      <li
+                        key={benefit}
+                        className="flex items-start gap-3 rounded-xl bg-accent/50 p-3 text-sm leading-relaxed text-foreground sm:text-base"
+                      >
+                        <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                        <span>{benefit}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </DialogContent>
+          </Dialog>
         </section>
         {/* Catalog CTA */}
         <div className="bg-muted/30 py-20 mt-12">
@@ -246,7 +288,7 @@ export default function Crops() {
               href="/contact"
               className="inline-flex h-12 items-center justify-center rounded-full border border-primary px-8 font-medium text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-                Contact for Custom Orders
+              Contact for Custom Orders
             </Link>
           </div>
         </div>

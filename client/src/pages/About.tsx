@@ -2,7 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/sections/PageHeader";
 import { MapPin, Target, Lightbulb, Sprout, Globe } from "lucide-react";
-import labImage from "@assets/generated_images/tissue_culture_plants_in_a_nursery_hardening_shed..png";
+import labImage from "@assets/generated_images/optimized/tissue_culture_plants_in_a_nursery_hardening_shed..jpg";
 
 export default function About() {
   return (
@@ -57,6 +57,8 @@ export default function About() {
                 <img 
                   src={labImage} 
                   alt="Jambo Agri Lab" 
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full rounded-3xl border border-border/70 object-cover shadow-lg"
                 />
               </div>

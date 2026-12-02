@@ -25,6 +25,9 @@ export default function PageHeader({
             src={image}
             alt={imageAlt ?? ""}
             aria-hidden={!imageAlt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover opacity-25 grayscale mix-blend-overlay"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/90 to-primary/75" />

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
-import heroImage from "@assets/generated_images/hero_image_of_a_lush_banana_plantation_with_a_smiling_farmer_in_kenya..png";
+import heroImage from "@assets/generated_images/optimized/hero_image_of_a_lush_banana_plantation_with_a_smiling_farmer_in_kenya..jpg";
 
 export default function Hero() {
   return (
@@ -11,6 +11,9 @@ export default function Hero() {
         <img
           src={heroImage}
           alt="Lush banana plantation in Kenya"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-black/40" />

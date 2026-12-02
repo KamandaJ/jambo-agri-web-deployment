@@ -3,13 +3,12 @@ import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import FeatureCard from "@/components/ui/FeatureCard";
 import { CheckCircle2, Sprout, Layers, Users, ArrowRight, MapPin, BookOpenCheck } from "lucide-react";
-import { motion } from "framer-motion";
 import { Link } from "wouter";
 
 // Images
-import bananaImg from "@assets/generated_images/fresh_banana_tree.png";
-import potatoImg from "@assets/generated_images/healthy_potato_plant_close_up..png";
-import coffeeImg from "@assets/generated_images/fresh_coffee_plant.png";
+import bananaImg from "@assets/generated_images/optimized/fresh_banana_tree.jpg";
+import potatoImg from "@assets/generated_images/optimized/healthy_potato_plant_close_up..jpg";
+import coffeeImg from "@assets/generated_images/optimized/fresh_coffee_plant.jpg";
 
 export default function Home() {
   const features = [
@@ -144,25 +143,23 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
-              {crops.map((crop, i) => (
-                <motion.div 
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
+              {crops.map((crop) => (
+                <div
+                  key={crop.name}
                   className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-primary/10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
                   <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/75 via-black/10 to-transparent transition-colors duration-300 group-hover:from-black/85" />
                   <img 
                     src={crop.image} 
                     alt={crop.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute bottom-0 left-0 right-0 z-20 p-5 md:p-6">
                     <h3 className="font-serif text-xl font-bold text-white md:text-2xl">{crop.name}</h3>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
