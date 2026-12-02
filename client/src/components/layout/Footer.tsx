@@ -1,67 +1,68 @@
-import { Leaf, Phone, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Leaf, Mail, MapPin } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Footer() {
   return (
-    <footer className="bg-primary text-white pt-16 pb-8">
+    <footer className="bg-primary text-white">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mb-12">
+        <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.35fr_0.75fr_1fr] md:gap-12 md:py-16">
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <div className="h-8 w-8 rounded-full bg-white/10 flex items-center justify-center text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-secondary">
                 <Leaf className="h-5 w-5" />
               </div>
               <span className="font-serif text-xl font-bold tracking-tight">
                 Jambo Agri Ltd.
               </span>
             </div>
-            <p className="text-primary-foreground/80 max-w-xs leading-relaxed">
-              Empowering small, medium and large scale farmers in Kenya and beyond with superior tissue culture planting materials.
+            <p className="max-w-sm leading-relaxed text-primary-foreground/80">
+              Helping farmers across Kenya grow with quality tissue culture
+              planting materials.
             </p>
           </div>
 
           {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-serif font-semibold text-white">Quick Links</h3>
+          <div>
+            <h3 className="mb-4 font-serif text-lg font-semibold text-white">Explore</h3>
             <ul className="space-y-2">
-              <li><a href="/" className="text-primary-foreground/80 hover:text-white transition-colors block py-1">Home</a></li>
-              <li><a href="/about" className="text-primary-foreground/80 hover:text-white transition-colors block py-1">About Us</a></li>
-              <li><a href="/crops" className="text-primary-foreground/80 hover:text-white transition-colors block py-1">Our Crops</a></li>
-              <li><a href="/contact" className="text-primary-foreground/80 hover:text-white transition-colors block py-1">Contact</a></li>
+              <li><Link href="/" className="block py-1 text-primary-foreground/80 transition-colors hover:text-secondary focus-visible:text-secondary">Home</Link></li>
+              <li><Link href="/about" className="block py-1 text-primary-foreground/80 transition-colors hover:text-secondary focus-visible:text-secondary">About Us</Link></li>
+              <li><Link href="/crops" className="block py-1 text-primary-foreground/80 transition-colors hover:text-secondary focus-visible:text-secondary">Our Crops</Link></li>
+              <li><Link href="/contact" className="block py-1 text-primary-foreground/80 transition-colors hover:text-secondary focus-visible:text-secondary">Contact</Link></li>
             </ul>
           </div>
 
           {/* Contact */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-serif font-semibold text-white">Contact Us</h3>
-            <div className="space-y-3">
-              <div className="flex items-start space-x-3 text-primary-foreground/80">
-                <MapPin className="h-5 w-5 mt-0.5 shrink-0" />
+          <div>
+            <h3 className="mb-4 font-serif text-lg font-semibold text-white">Get in touch</h3>
+            <div className="space-y-4">
+              <div className="flex items-center gap-3 text-primary-foreground/80">
+                <MapPin className="h-5 w-5 shrink-0 text-secondary" />
                 <span>Mwea, Kenya</span>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-3 text-primary-foreground/80">
-                <div className="flex items-center space-x-3">
-                  <Phone className="h-5 w-5 shrink-0" />
-                    <div className="flex flex-col">
-                      <a href="tel:+254722779075" className="hover:text-white">+254 722 779 075</a>
-                      <a href="tel:+254725104838" className="hover:text-white">+254 725 104 838</a>
-                    </div>
-                </div>
-              </div>
+              <a
+                href="mailto:jamboagrilimited@gmail.com"
+                className="group flex items-center gap-3 text-primary-foreground/80 transition-colors hover:text-white"
+              >
+                <Mail className="h-5 w-5 shrink-0 text-secondary" />
+                <span className="break-all">jamboagrilimited@gmail.com</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
 
-              <div className="flex items-center space-x-3 text-primary-foreground/80">
-                <Mail className="h-5 w-5 shrink-0" />
-                <div>
-                  <Link href="/contact#contact-form" className="hover:text-white">jamboagrilimited@gmail.com</Link>
-                </div>
-              </div>
+              <Link
+                href="/contact#contact-form"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-secondary hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+              >
+                Send us a message
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 text-center text-sm text-primary-foreground/60">
+        <div className="border-t border-white/15 py-6 text-center text-sm text-primary-foreground/60">
           <p>&copy; {new Date().getFullYear()} Jambo Agri Ltd. All rights reserved.</p>
         </div>
       </div>

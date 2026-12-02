@@ -1,6 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import { motion } from "framer-motion";
+import PageHeader from "@/components/sections/PageHeader";
 import { MapPin, Target, Lightbulb, Sprout, Globe } from "lucide-react";
 import labImage from "@assets/generated_images/tissue_culture_plants_in_a_nursery_hardening_shed..png";
 
@@ -10,24 +10,14 @@ export default function About() {
       <Navbar />
       
       <main className="flex-grow">
-        {/* Page Header */}
-        <div className="bg-primary pt-32 pb-20 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-20">
-             <img src={labImage} className="w-full h-full object-cover grayscale mix-blend-overlay" />
-          </div>
-          <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <h1 className="font-serif text-5xl md:text-6xl font-bold text-white mb-6">About Us</h1>
-              <p className="text-xl text-primary-foreground/90 max-w-2xl">
-                Rooted in Mwea, Growing for Kenya. We are building a food-secure future through biotechnology.
-              </p>
-            </motion.div>
-          </div>
-        </div>
+        <PageHeader
+          eyebrow="Our story"
+          title="About Us"
+          description="Rooted in Mwea, growing for Kenya. We are building a food-secure future through biotechnology."
+          image={labImage}
+          imageAlt="Tissue culture plants growing in a nursery"
+          alignment="left"
+        />
 
         {/* Mission & Vision */}
         <section className="py-20 md:py-32">
@@ -67,7 +57,7 @@ export default function About() {
                 <img 
                   src={labImage} 
                   alt="Jambo Agri Lab" 
-                  className="rounded-3xl shadow-2xl w-full object-cover aspect-[4/3]" 
+                  className="aspect-[4/3] w-full rounded-3xl border border-border/70 object-cover shadow-lg"
                 />
               </div>
               <div className="w-full md:w-1/2 space-y-6">
@@ -119,8 +109,8 @@ export default function About() {
                   text: "We specialize mostly in banana seedlings which are favorable in all climatic changes and contribute to carbon crediting."
                 },
               ].map((item, i) => (
-                <div key={i} className="bg-white p-8 rounded-2xl border border-border hover:border-primary/50 transition-colors shadow-sm hover:shadow-md">
-                  <div className="h-12 w-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-6">
+                <div key={i} className="group rounded-2xl border border-border/70 bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
+                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                     <item.icon className="h-6 w-6" />
                   </div>
                   <h3 className="font-serif text-xl font-bold mb-3">{item.title}</h3>

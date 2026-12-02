@@ -2,8 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import FeatureCard from "@/components/ui/FeatureCard";
-import { CheckCircle2, Sprout, Layers, Users, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CheckCircle2, Sprout, Layers, Users, ArrowRight, MapPin, BookOpenCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 
@@ -48,6 +47,48 @@ export default function Home() {
       
       <main className="flex-grow">
         <Hero />
+
+        <section
+          aria-label="Jambo Agri highlights"
+          className="border-y border-border/70 bg-card"
+        >
+          <div className="container mx-auto grid grid-cols-1 divide-y divide-border/70 px-4 py-2 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:px-6">
+            {[
+              {
+                icon: MapPin,
+                title: "Rooted in Mwea",
+                description: "Locally based in Kirinyaga County",
+              },
+              {
+                icon: Sprout,
+                title: "A range of crops",
+                description: "Planting materials for diverse farms",
+              },
+              {
+                icon: BookOpenCheck,
+                title: "Farmer-focused guidance",
+                description: "Support with good growing practices",
+              },
+            ].map(({ icon: Icon, title, description }) => (
+              <div
+                key={title}
+                className="flex items-center gap-4 px-2 py-5 sm:px-5 md:justify-center md:py-6"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent text-primary">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="font-serif text-base font-bold text-primary">
+                    {title}
+                  </h2>
+                  <p className="mt-0.5 text-sm text-muted-foreground">
+                    {description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Intro Section */}
         <section className="pt-6 md:pt-20 pb-20 md:pb-32 bg-white">
@@ -94,14 +135,15 @@ export default function Home() {
                   Scientifically developed for maximum resistance and productivity.
                 </p>
               </div>
-              <Link href="/crops">
-                <Button variant="ghost" className="text-primary hover:text-primary/80 group mt-4 md:mt-0">
-                View All Products <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
+              <Link
+                href="/crops"
+                className="group mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent md:mt-0"
+              >
+                View All Products <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
               {crops.map((crop, i) => (
                 <motion.div 
                   key={i}
@@ -109,16 +151,16 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="group relative overflow-hidden rounded-2xl aspect-square"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-primary/10 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors z-10" />
+                  <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/75 via-black/10 to-transparent transition-colors duration-300 group-hover:from-black/85" />
                   <img 
                     src={crop.image} 
                     alt={crop.name}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 z-20 bg-gradient-to-t from-black/80 to-transparent">
-                    <h3 className="text-white font-serif text-2xl font-bold">{crop.name}</h3>
+                  <div className="absolute bottom-0 left-0 right-0 z-20 p-5 md:p-6">
+                    <h3 className="font-serif text-xl font-bold text-white md:text-2xl">{crop.name}</h3>
                   </div>
                 </motion.div>
               ))}
@@ -140,10 +182,11 @@ export default function Home() {
               Get in touch with our team to find the perfect planting materials for your farm.
               Success starts with the right seed.
             </p>
-            <Link href="/contact">
-              <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white font-bold h-14 px-10 rounded-full text-lg shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1">
+            <Link
+              href="/contact"
+              className="inline-flex h-14 items-center justify-center rounded-full bg-secondary px-10 text-lg font-bold text-white shadow-xl transition-all hover:-translate-y-1 hover:bg-secondary/90 hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
                 Get a Free Consultation
-              </Button>
             </Link>
           </div>
         </section>

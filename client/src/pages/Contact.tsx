@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, Phone, Mail, PhoneCall } from "lucide-react";
+import { ArrowUpRight, Mail, Sprout } from "lucide-react";
+import PageHeader from "@/components/sections/PageHeader";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -23,8 +24,6 @@ import { useToast } from "@/hooks/use-toast";
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Invalid email address"),
-  phone: z.string().min(10, "Please enter a valid phone number"),
-  location: z.string().min(2, "Please enter your location"),
   message: z.string().min(10, "Message must be at least 10 characters"),
 });
 
@@ -38,8 +37,6 @@ export default function Contact() {
     defaultValues: {
       name: "",
       email: "",
-      phone: "",
-      location: "",
       message: "",
     },
   });
@@ -75,42 +72,31 @@ export default function Contact() {
   const formRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const phone = params.get("phone");
-      const email = params.get("email");
-      const message = params.get("message");
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get("email");
+    const message = params.get("message");
 
-      if (phone) {
-        form.setValue("phone", phone);
-      }
-      if (email) {
-        form.setValue("email", email);
-      }
-      if (message) {
-        form.setValue("message", message);
-      }
+    if (email) {
+      form.setValue("email", email);
+    }
+    if (message) {
+      form.setValue("message", message);
+    }
 
-      // If anchor present or params exist, scroll to form
-      if (window.location.hash === "#contact-form" || phone || email || message) {
-        setTimeout(() => {
-          if (formRef.current) {
-            formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-            // If message provided, focus the textarea, otherwise focus first input
-            const focusEl = message
-              ? (formRef.current.querySelector("textarea") as HTMLElement | null)
-              : (formRef.current.querySelector("input, textarea") as HTMLElement | null);
-            if (focusEl) focusEl.focus();
-          }
-        }, 150);
+    if (window.location.hash === "#contact-form" || email || message) {
+      setTimeout(() => {
+        if (formRef.current) {
+          formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+          const focusEl = message
+            ? formRef.current.querySelector<HTMLTextAreaElement>("textarea")
+            : formRef.current.querySelector<HTMLInputElement>("input");
+          focusEl?.focus();
+        }
+      }, 150);
 
-        // Remove query params from URL to avoid repeated actions
-        const url = new URL(window.location.href);
-        url.search = "";
-        window.history.replaceState({}, "", url.toString());
-      }
-    } catch (err) {
-      // ignore
+      const url = new URL(window.location.href);
+      url.search = "";
+      window.history.replaceState({}, "", url.toString());
     }
   }, [form]);
 
@@ -134,8 +120,6 @@ export default function Contact() {
     const templateParams = {
       from_name: values.name,
       from_email: values.email,
-      phone: values.phone,
-      location: values.location,
       message: values.message,
       to_email: recipientEmail,
     };
@@ -154,7 +138,7 @@ export default function Contact() {
         console.error("Email sending failed:", error);
         toast({
           title: "Failed to send message",
-          description: "Please try again later or contact us directly via phone.",
+          description: "Please try again later or email us directly.",
           variant: "destructive",
         });
       })
@@ -168,98 +152,70 @@ export default function Contact() {
       <Navbar />
 
       <main className="flex-grow">
-        {/* Header */}
-        <div className="bg-primary py-20">
-          <div className="container mx-auto px-4 md:px-6 text-center">
-            <h1 className="font-serif text-4xl md:text-5xl font-bold text-white mb-4">
-              Contact Us
-            </h1>
-            <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
-              Have questions about our tissue culture plants? Ready to place an order?
-              We're here to help you grow.
-            </p>
-          </div>
-        </div>
+        <PageHeader
+          eyebrow="Let’s grow together"
+          title="We’d love to hear from you"
+          description="Tell us what you’re growing and how we can help. Our team is ready to support your next step."
+        />
 
-        <div className="container mx-auto px-4 md:px-6 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Info */}
-            <div className="space-y-8">
+        <div className="container mx-auto px-4 py-14 md:px-6 md:py-20">
+          <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <div className="space-y-8 pt-2">
+              <div className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground">
+                <Sprout className="h-4 w-4" />
+                Growing better, together
+              </div>
               <div>
-                <h2 className="font-serif text-3xl font-bold text-primary mb-6">
-                  Ready to transform your harvest?
+                <h2 className="mb-4 font-serif text-3xl font-bold leading-tight text-primary md:text-4xl">
+                  Ready to make your next harvest your best?
                 </h2>
-                <p className="text-muted-foreground text-lg mb-8">
-                  Get in touch with our team to find out the perfect methods and materials 
-                  for best farming practices, and marketing of their products accordingly.
+                <p className="text-lg leading-relaxed text-muted-foreground">
+                  Whether you’re exploring tissue culture plants or planning an
+                  order, send us a note. We’ll be happy to help you find the right
+                  place to start.
                 </p>
               </div>
 
-              <div className="grid gap-6">
-                <Card className="border-none shadow-md">
-                  <CardContent className="p-6 flex flex-col sm:flex-row sm:items-start sm:space-x-4 space-y-3 sm:space-y-0">
-                    <div className="bg-secondary/10 p-3 rounded-full text-secondary">
-                      <MapPin className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-foreground text-lg mb-1">Visit Us</h3>
-                      <p className="text-muted-foreground">
-                        Mwea
-                        <br />
-                        Kenya
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-md">
-                  <CardContent className="p-6 flex flex-col sm:flex-row sm:items-start sm:space-x-4 space-y-3 sm:space-y-0">
-                    <div className="bg-secondary/10 p-3 rounded-full text-secondary">
-                      <Phone className="h-6 w-6" />
-                    </div>
-                    <div className="w-full">
-                      <h3 className="font-bold text-foreground text-lg mb-2">Call Us</h3>
-                      <a 
-                        href="tel:+254722779075"
-                        className="flex items-center space-x-2 text-muted-foreground hover:text-primary transition-colors mb-2"
-                      >
-                        <span>+254 722 779 075</span>
-                        <PhoneCall className="h-4 w-4" />
-                      </a>
-                      <a 
-                        href="tel:+254725104838"
-                        className="flex items-center space-x-2 text-muted-foreground hover:text-primary transition-colors"
-                      >
-                        <span>+254 725 104 838</span>
-                        <PhoneCall className="h-4 w-4" />
-                      </a>
-                      <p className="text-sm text-muted-foreground mt-2">Mon-Fri, 8am - 5pm</p>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="border-none shadow-md">
-                  <CardContent className="p-6 flex flex-col sm:flex-row sm:items-start sm:space-x-4 space-y-3 sm:space-y-0">
-                    <div className="bg-secondary/10 p-3 rounded-full text-secondary">
-                      <Mail className="h-6 w-6" />
-                    </div>
-                        <div>
-                          <h3 className="font-bold text-foreground text-lg mb-1">Email Us</h3>
-                          <a href="#contact-form" className="text-muted-foreground hover:text-primary">jamboagrilimited@gmail.com</a>
-                        </div>
-                  </CardContent>
-                </Card>
-              </div>
+              <Card className="overflow-hidden border-border/70 shadow-lg shadow-primary/5">
+                <CardContent className="flex items-start gap-4 p-6 md:p-7">
+                  <div className="rounded-2xl bg-secondary/15 p-3 text-secondary">
+                    <Mail className="h-6 w-6" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="mb-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                      Prefer email?
+                    </p>
+                    <a
+                      href="mailto:jamboagrilimited@gmail.com"
+                      className="group inline-flex items-center gap-2 break-all font-semibold text-primary transition-colors hover:text-secondary"
+                    >
+                      jamboagrilimited@gmail.com
+                      <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
 
-            {/* Contact Form */}
-            <div ref={formRef} id="contact-form" className="bg-white p-8 rounded-2xl shadow-lg border border-border">
-              <h2 className="font-serif text-2xl font-bold text-primary mb-6">
-                Send us a Message
-              </h2>
+            <div
+              ref={formRef}
+              id="contact-form"
+              className="scroll-mt-24 rounded-3xl border border-border bg-card p-6 shadow-xl shadow-primary/5 sm:p-9"
+            >
+              <div className="mb-8">
+                <p className="mb-2 text-sm font-bold uppercase tracking-[0.16em] text-secondary">
+                  Contact our team
+                </p>
+                <h2 className="mb-2 font-serif text-2xl font-bold text-primary md:text-3xl">
+                  Send us a message
+                </h2>
+                <p className="text-muted-foreground">
+                  Fill in the form and we’ll get back to you by email.
+                </p>
+              </div>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <FormField
                       control={form.control}
                       name="name"
@@ -267,49 +223,24 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel>Full Name</FormLabel>
                           <FormControl>
-                            <Input placeholder="John Doe" {...field} />
+                            <Input placeholder="Your name" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Phone Number</FormLabel>
-                          <FormControl>
-                            <Input placeholder="0700 000 000" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email Address</FormLabel>
+                          <FormLabel>Email address</FormLabel>
                           <FormControl>
-                            <Input placeholder="john@example.com" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="location"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Location/County</FormLabel>
-                          <FormControl>
-                            <Input placeholder="e.g. Nairobi" {...field} />
+                            <Input
+                              type="email"
+                              placeholder="you@example.com"
+                              {...field}
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -325,8 +256,8 @@ export default function Contact() {
                         <FormLabel>How can we help?</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="I am interested in ordering tissue culture bananas..."
-                            className="min-h-[120px]"
+                            placeholder="Tell us a little about what you need..."
+                            className="min-h-[150px] resize-y"
                             {...field}
                           />
                         </FormControl>
@@ -338,7 +269,7 @@ export default function Contact() {
                   <Button
                     type="submit"
                     disabled={isSubmitting || !isInitialized}
-                    className="w-full bg-secondary hover:bg-secondary/90 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold h-12"
+                    className="h-12 w-full bg-secondary font-bold text-white hover:bg-secondary/90 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isSubmitting ? "Sending..." : "Send Message"}
                   </Button>

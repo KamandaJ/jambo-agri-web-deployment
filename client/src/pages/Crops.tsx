@@ -1,8 +1,8 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import PageHeader from "@/components/sections/PageHeader";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 
 // Reuse images
@@ -31,21 +31,6 @@ export default function Crops() {
         "Early maturity compared to suckers"
       ],
       isDoubleBanana: true
-    },
-    {
-      id: "bananas-2",
-      name: "Tissue Culture Bananas",
-      image: bananaImg2,
-      description: "Our tissue culture bananas are our flagship product, known for their rapid growth and disease resistance.",
-      varieties: ["Grand Nain", "William", "FIA 17", "FHIA 18"],
-      benefits: [
-        "Free from pests and diseases",
-        "Uniform growth and maturity",
-        "Higher yield per acre",
-        "Early maturity compared to suckers"
-      ],
-      isDoubleBanana: true,
-      isSecondBanana: true
     },
     {
       id: "coffee",
@@ -145,109 +130,111 @@ export default function Crops() {
       <Navbar />
       
       <main className="flex-grow">
-        {/* Header */}
-        <div className="bg-primary py-20">
-          <div className="container mx-auto px-4 md:px-6 text-center">
-            <h1 className="font-serif text-4xl md:text-5xl font-bold text-white mb-4">Our Crops</h1>
-            <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto">
-              Superior planting materials for superior harvests. Explore our range of tissue culture crops.
+        <PageHeader
+          eyebrow="Grown with care"
+          title="Our Crops"
+          description="Explore quality planting materials selected to support productive farms across Kenya."
+        />
+
+        <section className="container mx-auto px-4 py-12 md:px-6 md:py-16">
+          <div className="mb-8 max-w-2xl">
+            <h2 className="mb-3 font-serif text-3xl font-bold text-primary md:text-4xl">
+              Find the right crop for your farm
+            </h2>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Browse available varieties and compare their key benefits. Contact
+              us to discuss your requirements.
             </p>
           </div>
-        </div>
 
-        <div className="container mx-auto px-4 md:px-6 py-16 space-y-24">
-          {crops.map((crop, index) => {
-            // Skip the second banana if we're grouping them side by side
-            if (crop.isSecondBanana) return null;
-
-            return (
-            <motion.div 
-              key={crop.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className={`flex flex-col ${index % 2 === 1 ? 'md:flex-row-reverse' : 'md:flex-row'} gap-12 items-center`}
-            >
-              {/* Image */}
-              <div className={crop.isDoubleBanana ? "w-full md:w-1/2" : "w-full md:w-1/2"}>
-                {crop.isDoubleBanana ? (
-                  // Double banana layout (side by side)
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-square group">
-                      <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
-                      <img 
-                        src={bananaImg2} 
-                        alt={crop.name} 
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {crops.map((crop, index) => (
+              <motion.article
+                key={crop.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  {crop.isDoubleBanana ? (
+                    <div className="grid h-full grid-cols-2 gap-1">
+                      <img
+                        src={bananaImg2}
+                        alt="Tissue culture banana seedlings"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <img
+                        src={crop.image}
+                        alt="Banana plants growing in a field"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-square group">
-                      <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
-                      <img 
-                        src={crop.image} 
-                        alt={crop.name} 
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                  </div>
-                ) : (
-                  // Single crop layout
-                  <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-4/3 group">
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
-                    <img 
-                      src={crop.image} 
-                      alt={crop.name} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  ) : (
+                    <img
+                      src={crop.image}
+                      alt={crop.name}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                  </div>
-                )}
-              </div>
+                  )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                </div>
 
-              {/* Content */}
-              <div className="w-full md:w-1/2 space-y-6">
-                <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary">{crop.name}</h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  {crop.description}
-                </p>
-                
-                <div className="space-y-4">
+                <div className="flex flex-1 flex-col p-6">
+                  <h2 className="mb-2 font-serif text-2xl font-bold text-primary">
+                    {crop.name}
+                  </h2>
+                  <p className="mb-5 leading-relaxed text-muted-foreground">
+                    {crop.description}
+                  </p>
+
                   <div>
-                    <h3 className="font-bold text-foreground mb-2">Available Varieties:</h3>
+                    <h3 className="mb-2 text-sm font-semibold text-foreground">
+                      Available varieties
+                    </h3>
                     <div className="flex flex-wrap gap-2">
-                      {crop.varieties.map(variety => (
-                        <span key={variety} className="px-3 py-1 bg-primary text-primary-foreground text-sm font-medium rounded-full border border-primary/30">
+                      {crop.varieties.map((variety) => (
+                        <span
+                          key={variety}
+                          className="rounded-full border border-primary/10 bg-accent px-3 py-1 text-sm font-medium text-accent-foreground"
+                        >
                           {variety}
                         </span>
                       ))}
                     </div>
                   </div>
-                  
-                  <div>
-                    <h3 className="font-bold text-foreground mb-3">Key Benefits:</h3>
-                    <ul className="space-y-2">
-                      {crop.benefits.map((benefit, i) => (
-                        <li key={i} className="flex items-start space-x-2 text-muted-foreground">
-                          <Check className="h-5 w-5 text-accent-foreground shrink-0 mt-0.5" />
+
+                  <details className="mt-5 border-t border-border pt-4">
+                    <summary className="cursor-pointer text-sm font-semibold text-primary transition-colors hover:text-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+                      View key benefits
+                    </summary>
+                    <ul className="mt-3 space-y-2">
+                      {crop.benefits.map((benefit) => (
+                        <li
+                          key={benefit}
+                          className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground"
+                        >
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                           <span>{benefit}</span>
                         </li>
                       ))}
                     </ul>
+                  </details>
+
+                  <div className="mt-auto pt-6">
+                    <Link
+                      href="/contact"
+                      className="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-primary px-8 py-2 text-sm font-medium text-white transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      Order {crop.name}
+                    </Link>
                   </div>
                 </div>
-
-                <div className="pt-4">
-                  <Link href="/contact">
-                    <Button className="bg-primary hover:bg-primary/90 text-white px-8 rounded-full">
-                      Order {crop.name}
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-            );
-          })}
-        </div>
+              </motion.article>
+            ))}
+          </div>
+        </section>
         {/* Catalog CTA */}
         <div className="bg-muted/30 py-20 mt-12">
           <div className="container mx-auto px-4 text-center max-w-2xl">
@@ -255,10 +242,11 @@ export default function Crops() {
             <p className="text-muted-foreground mb-8">
               We are constantly expanding our variety. Contact us to inquire about specific crops or custom tissue culture propagation services.
             </p>
-            <Link href="/contact">
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white px-8 h-12 rounded-full font-medium transition-all">
+            <Link
+              href="/contact"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-primary px-8 font-medium text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
                 Contact for Custom Orders
-              </Button>
             </Link>
           </div>
         </div>

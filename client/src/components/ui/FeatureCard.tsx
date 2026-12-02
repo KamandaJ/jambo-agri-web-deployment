@@ -11,9 +11,9 @@ interface FeatureCardProps {
 
 export default function FeatureCard({ icon: Icon, title, description, className }: FeatureCardProps) {
   return (
-    <Card className={cn("border-none shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group", className)}>
+    <Card className={cn("group overflow-hidden border border-border/70 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg", className)}>
       <CardContent className="p-8 flex flex-col items-start gap-4 h-full">
-        <div className="p-3 rounded-xl bg-accent/30 text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+        <div className="rounded-xl bg-accent p-3 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
           <Icon className="h-8 w-8" />
         </div>
         
