@@ -4,7 +4,7 @@ import {
   findLatestAgrometBulletinPath,
   findLatestCountyForecastPath,
   getKmdSearchUrl,
-} from "../server/kmd-resources";
+} from "../api/kmd-resource";
 
 describe("KMD resource lookup", () => {
   it("finds the newest matching forecast for the selected county", () => {
