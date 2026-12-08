@@ -1,60 +1,11 @@
-import { useState } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "wouter";
-
-const counties = [
-  "Baringo",
-  "Bomet",
-  "Bungoma",
-  "Busia",
-  "Elgeyo-Marakwet",
-  "Embu",
-  "Garissa",
-  "Homa Bay",
-  "Isiolo",
-  "Kajiado",
-  "Kakamega",
-  "Kericho",
-  "Kiambu",
-  "Kilifi",
-  "Kirinyaga",
-  "Kisii",
-  "Kisumu",
-  "Kitui",
-  "Kwale",
-  "Laikipia",
-  "Lamu",
-  "Machakos",
-  "Makueni",
-  "Mandera",
-  "Marsabit",
-  "Meru",
-  "Migori",
-  "Mombasa",
-  "Murang'a",
-  "Nairobi",
-  "Nakuru",
-  "Nandi",
-  "Narok",
-  "Nyamira",
-  "Nyandarua",
-  "Nyeri",
-  "Samburu",
-  "Siaya",
-  "Taita-Taveta",
-  "Tana River",
-  "Tharaka-Nithi",
-  "Trans-Nzoia",
-  "Turkana",
-  "Uasin Gishu",
-  "Vihiga",
-  "Wajir",
-  "West Pokot",
-];
+import { KENYA_COUNTIES } from "@shared/counties";
 
 const countyPreferenceKey = "jambo-agri-county";
+const counties: readonly string[] = KENYA_COUNTIES;
 
-function getSavedCounty() {
+export function getSavedCounty() {
   try {
     const savedCounty = window.localStorage.getItem(countyPreferenceKey);
     if (savedCounty && counties.includes(savedCounty)) return savedCounty;
@@ -65,18 +16,31 @@ function getSavedCounty() {
   return "Kirinyaga";
 }
 
-export default function CountySeasonalPlanner() {
-  const [county, setCounty] = useState(getSavedCounty);
-
-  function handleCountyChange(value: string) {
-    setCounty(value);
-    try {
-      window.localStorage.setItem(countyPreferenceKey, value);
-    } catch (error) {
-      console.warn("Could not save the selected county.", error);
-    }
+export function saveCountyPreference(county: string) {
+  try {
+    window.localStorage.setItem(countyPreferenceKey, county);
+  } catch (error) {
+    console.warn("Could not save the selected county.", error);
   }
+}
 
+export function getCountyForecastUrl(county: string) {
+  const query = new URLSearchParams({
+    type: "county-forecast",
+    county,
+  });
+  return `/api/kmd-resource?${query.toString()}`;
+}
+
+interface CountySeasonalPlannerProps {
+  county: string;
+  onCountyChange: (county: string) => void;
+}
+
+export default function CountySeasonalPlanner({
+  county,
+  onCountyChange,
+}: CountySeasonalPlannerProps) {
   const contactHref = `/contact?county=${encodeURIComponent(county)}`;
 
   return (
@@ -92,7 +56,7 @@ export default function CountySeasonalPlanner() {
           <select
             id="planning-county"
             value={county}
-            onChange={(event) => handleCountyChange(event.target.value)}
+            onChange={(event) => onCountyChange(event.target.value)}
             className="min-h-12 w-full rounded-lg border border-input bg-background px-4 py-3 text-base text-foreground"
           >
             {counties.map((countyName) => (
@@ -103,8 +67,8 @@ export default function CountySeasonalPlanner() {
           </select>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
             We remember this selection on your device when browser storage is
-            available. We do not request GPS coordinates or send it to a
-            forecast service.
+            available. Opening a KMD forecast link includes this county in its
+            search; we do not request GPS coordinates.
           </p>
         </div>
 
@@ -128,12 +92,12 @@ export default function CountySeasonalPlanner() {
           </ol>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
-              href="https://meteo.go.ke/our-products/county-forecasts/"
+              href={getCountyForecastUrl(county)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2 font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
-              Open KMD county forecasts
+              Find the latest {county} forecast
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
             <Link

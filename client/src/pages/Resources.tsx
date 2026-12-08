@@ -1,12 +1,17 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/sections/PageHeader";
-import CountySeasonalPlanner from "@/components/sections/CountySeasonalPlanner";
+import CountySeasonalPlanner, {
+  getCountyForecastUrl,
+  getSavedCounty,
+  saveCountyPreference,
+} from "@/components/sections/CountySeasonalPlanner";
 import WeatherUpdateStatus from "@/components/sections/WeatherUpdateStatus";
 import FarmPlanningChecklist from "@/components/sections/FarmPlanningChecklist";
 import SavedCropSummary from "@/components/sections/SavedCropSummary";
 import { ArrowUpRight, BookOpenCheck, CloudSun, Sprout } from "lucide-react";
 import { Link } from "wouter";
+import { useState } from "react";
 
 const resources = [
   {
@@ -14,8 +19,10 @@ const resources = [
     title: "County weather forecasts",
     organization: "Kenya Meteorological Department",
     description:
-      "Open current county-level weekly, monthly, and seasonal outlooks before planning field work.",
+      "Open the latest weekly forecast published by KMD for your selected county.",
     href: "https://meteo.go.ke/our-products/county-forecasts/",
+    getHref: getCountyForecastUrl,
+    actionLabel: "Open latest county forecast",
     icon: CloudSun,
   },
   {
@@ -23,8 +30,9 @@ const resources = [
     title: "Agrometeorological bulletins",
     organization: "Kenya Meteorological Department",
     description:
-      "Review current rainfall, soil moisture, crop conditions, and agricultural advisories in the latest bulletin.",
-    href: "https://meteo.go.ke/our-products/dekadal-agrometeorological-bulletin/",
+      "Open KMD's latest ten-day agrometeorological bulletin, covering rainfall, soil moisture, crop conditions, and advisories.",
+    href: "/api/kmd-resource?type=agromet-bulletin",
+    actionLabel: "Open latest bulletin",
     icon: CloudSun,
   },
   {
@@ -32,8 +40,9 @@ const resources = [
     title: "Agrometeorology services",
     organization: "Kenya Meteorological Department",
     description:
-      "Browse current weather and climate products, including short-range and seasonal forecasts.",
+      "Browse KMD's agrometeorology services and its current weather, climate, and agricultural forecast products.",
     href: "https://meteo.go.ke/Services/agrometeorology/",
+    actionLabel: "Browse KMD services",
     icon: CloudSun,
   },
   {
@@ -56,11 +65,22 @@ const resources = [
   },
   {
     category: "Planting material and plant health",
-    title: "Plant health and seed information",
+    title: "Plant health and phytosanitary services",
     organization: "Kenya Plant Health Inspectorate Service",
     description:
-      "Consult the official KEPHIS site for current plant-health and seed-related information.",
-    href: "https://www.kephis.org/",
+      "Find KEPHIS information on plant-health diagnostics, pest and disease management, quarantine, and phytosanitary services.",
+    href: "https://www.kephis.go.ke/phytosanitary-services",
+    actionLabel: "View plant-health services",
+    icon: Sprout,
+  },
+  {
+    category: "Planting material and plant health",
+    title: "Seed certification and plant variety protection",
+    organization: "Kenya Plant Health Inspectorate Service",
+    description:
+      "Review KEPHIS guidance on certified seed quality, seed testing, plant varieties, and breeders' rights.",
+    href: "https://www.kephis.go.ke/seed-certification-services",
+    actionLabel: "View seed information",
     icon: Sprout,
   },
 ];
@@ -113,6 +133,13 @@ const faqs = [
 ];
 
 export default function Resources() {
+  const [county, setCounty] = useState(getSavedCounty);
+
+  function handleCountyChange(value: string) {
+    setCounty(value);
+    saveCountyPreference(value);
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-background font-sans">
       <Navbar />
@@ -147,7 +174,10 @@ export default function Resources() {
           </div>
 
           <div className="mb-10">
-            <CountySeasonalPlanner />
+            <CountySeasonalPlanner
+              county={county}
+              onCountyChange={handleCountyChange}
+            />
           </div>
 
           <WeatherUpdateStatus />
@@ -181,11 +211,13 @@ export default function Resources() {
                         organization,
                         description,
                         href,
+                        getHref,
+                        actionLabel,
                         icon: Icon,
                       }) => (
                         <a
                           key={title}
-                          href={href}
+                          href={getHref ? getHref(county) : href}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="group flex min-h-48 flex-col rounded-2xl border border-border/70 bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -208,10 +240,10 @@ export default function Resources() {
                           </span>
                           <span className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm">
                             <span className="font-semibold text-primary">
-                              Open official resource
+                              {actionLabel ?? "Open official resource"}
                             </span>
                             <span className="text-muted-foreground">
-                              Link checked 4 Dec 2026
+                              Official source
                             </span>
                           </span>
                         </a>
