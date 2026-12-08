@@ -2,6 +2,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/sections/PageHeader";
 import { MapPin, Target, Lightbulb, Sprout, Globe } from "lucide-react";
+import DataSaverImage from "@/components/ui/DataSaverImage";
 import labImage from "@assets/generated_images/optimized/tissue_culture_plants_in_a_nursery_hardening_shed..jpg";
 
 export default function About() {
@@ -9,7 +10,7 @@ export default function About() {
     <div className="min-h-screen bg-background flex flex-col font-sans">
       <Navbar />
       
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
         <PageHeader
           eyebrow="Our story"
           title="About Us"
@@ -54,9 +55,9 @@ export default function About() {
           <div className="container mx-auto px-4 md:px-6">
             <div className="flex flex-col md:flex-row gap-12 items-center">
               <div className="w-full md:w-1/2">
-                <img 
+                <DataSaverImage
                   src={labImage} 
-                  alt="Jambo Agri Lab" 
+                  alt="Tissue culture seedlings growing in a nursery"
                   loading="lazy"
                   decoding="async"
                   className="aspect-[4/3] w-full rounded-3xl border border-border/70 object-cover shadow-lg"
@@ -66,12 +67,16 @@ export default function About() {
                 <h2 className="font-serif text-4xl font-bold text-foreground">Our Journey</h2>
                 <div className="w-20 h-1 bg-secondary rounded-full" />
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Jambo Agri Ltd. was established in May 2025 to address the challenges faced by farmers within Kenya and Africa.
-                  We saw the struggle with low-yielding, disease-prone planting materials and knew there was a better way.
+                  Jambo Agri Ltd. was established in May 2025 and is based in
+                  Mwea, Kirinyaga County. We bring together a crop catalogue,
+                  planting-material enquiries, and links to agricultural
+                  planning resources.
                 </p>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  By harnessing tissue culture technology, we provide a solid foundation for a more prosperous and food-secure community. 
-                  We are not just a business; we are a solution born from the soil of Kirinyaga.
+                  The catalogue lists planting materials and varieties. For
+                  each enquiry, customers can ask about the specific product,
+                  propagation method, batch documentation, and local guidance
+                  relevant to their farm.
                 </p>
               </div>
             </div>
@@ -88,27 +93,27 @@ export default function About() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 xl:grid-cols-4">
               {[
                 {
                   icon: MapPin,
                   title: "Local Presence",
-                  text: "We are based in Mwea, Kirinyaga County where there is conducive climatic conditions which favor the development of most crop varieties. "
+                  text: "Jambo Agri is based in Mwea, Kirinyaga County. Crop suitability still depends on the selected variety and farm conditions."
                 },
                 {
                   icon: Sprout,
-                  title: "Uncompromising Quality",
-                  text: "Our laboratory tissue culture process ensures every plant is genetically uniform, free from pests and diseases, and has a vigorous adaptive growth potential anywhere within Kenya and Africa."
+                  title: "Product information",
+                  text: "Ask our team about the propagation method, identity, handling stage, and available batch documentation for the planting material you are considering."
                 },
                 {
                   icon: Lightbulb,
                   title: "Farmer Education",
-                  text: "We believe in knowledge transfer. We offer guidance on best agronomic practices for our plant seedlings."
+                  text: "We share planning resources and encourage farmers to seek crop- and variety-specific guidance from a local agricultural extension officer."
                 },
                 {
                   icon: Globe,
-                  title: "Environmental Stewardship",
-                  text: "We specialize mostly in banana seedlings which are favorable in all climatic changes and contribute to carbon crediting."
+                  title: "Careful farm planning",
+                  text: "Weather, soil, water access, and management affect crop performance. Review current local advisories before making planting decisions."
                 },
               ].map((item, i) => (
                 <div key={i} className="group rounded-2xl border border-border/70 bg-card p-8 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">

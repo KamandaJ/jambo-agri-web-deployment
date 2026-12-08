@@ -1,20 +1,96 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, Leaf } from "lucide-react";
+import { Download, Gauge, Menu, X, Leaf } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useDataSaver } from "@/contexts/DataSaverContext";
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
+}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const { enabled: dataSaverEnabled, setEnabled: setDataSaverEnabled } =
+    useDataSaver();
+  const [installPrompt, setInstallPrompt] =
+    useState<BeforeInstallPromptEvent | null>(null);
+  const [installHelp, setInstallHelp] = useState("");
 
   useEffect(() => {
     setIsOpen(false);
   }, [location]);
 
+  useEffect(() => {
+    const handleInstallPrompt = (event: Event) => {
+      event.preventDefault();
+      setInstallPrompt(event as BeforeInstallPromptEvent);
+    };
+    const handleAppInstalled = () => {
+      setInstallPrompt(null);
+      setInstallHelp("Jambo Agri has been installed.");
+    };
+
+    window.addEventListener("beforeinstallprompt", handleInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleInstallPrompt);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  async function handleInstall() {
+    if (!installPrompt) {
+      setInstallHelp(
+        "Use your browser menu and choose Install app or Add to Home Screen."
+      );
+      return;
+    }
+
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      setInstallPrompt(null);
+      setInstallHelp(
+        choice.outcome === "accepted"
+          ? "Jambo Agri is being installed."
+          : "Installation was cancelled."
+      );
+    } catch (error) {
+      console.error("Could not start app installation.", error);
+      setInstallHelp("Installation could not be started in this browser.");
+    }
+  }
+
+  const dataSaverButton = () => (
+    <button
+      type="button"
+      aria-pressed={dataSaverEnabled}
+      onClick={() => setDataSaverEnabled(!dataSaverEnabled)}
+      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
+      <Gauge aria-hidden="true" className="h-4 w-4" />
+      <span>{dataSaverEnabled ? "Data saver on" : "Data saver off"}</span>
+    </button>
+  );
+
+  const installButton = () => (
+    <button
+      type="button"
+      onClick={() => void handleInstall()}
+      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary/20 px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
+      <Download aria-hidden="true" className="h-4 w-4" />
+      Install app
+    </button>
+  );
+
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about" },
     { name: "Our Crops", href: "/crops" },
+    { name: "Farmer Resources", href: "/resources" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -35,7 +111,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden items-center space-x-8 md:flex">
+          <div className="hidden items-center space-x-4 xl:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -51,6 +127,8 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
+            {dataSaverButton()}
+            {installButton()}
             <Link
               href="/contact"
               className="inline-flex min-h-10 items-center justify-center rounded-md bg-secondary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-secondary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -65,7 +143,7 @@ export default function Navbar() {
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
-            className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden"
+            className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring xl:hidden"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X /> : <Menu />}
@@ -78,7 +156,7 @@ export default function Navbar() {
         id="mobile-navigation"
         aria-hidden={!isOpen}
         className={cn(
-          "border-t border-border/60 bg-white md:hidden",
+          "border-t border-border/60 bg-white xl:hidden",
           isOpen ? "block" : "hidden"
         )}
       >
@@ -106,8 +184,19 @@ export default function Navbar() {
           >
             Get a Quote
           </Link>
+          {dataSaverButton()}
+          {installButton()}
         </div>
       </div>
+      {installHelp && (
+        <p
+          role="status"
+          aria-live="polite"
+          className="container mx-auto px-4 pb-2 text-sm text-muted-foreground md:px-6"
+        >
+          {installHelp}
+        </p>
+      )}
     </nav>
   );
 }

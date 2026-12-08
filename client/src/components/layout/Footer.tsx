@@ -9,7 +9,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-secondary">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-amber-300">
                 <Leaf className="h-5 w-5" />
               </div>
               <span className="font-serif text-xl font-bold tracking-tight">
@@ -17,8 +17,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="max-w-sm leading-relaxed text-primary-foreground/80">
-              Helping farmers across Kenya grow with quality tissue culture
-              planting materials.
+              Based in Mwea, connecting farmers with crop information,
+              planting-material enquiries, and local planning resources.
             </p>
           </div>
 
@@ -26,10 +26,11 @@ export default function Footer() {
           <div>
             <h3 className="mb-4 font-serif text-lg font-semibold text-white">Explore</h3>
             <ul className="space-y-2">
-              <li><Link href="/" className="block py-1 text-primary-foreground/80 transition-colors hover:text-secondary focus-visible:text-secondary">Home</Link></li>
-              <li><Link href="/about" className="block py-1 text-primary-foreground/80 transition-colors hover:text-secondary focus-visible:text-secondary">About Us</Link></li>
-              <li><Link href="/crops" className="block py-1 text-primary-foreground/80 transition-colors hover:text-secondary focus-visible:text-secondary">Our Crops</Link></li>
-              <li><Link href="/contact" className="block py-1 text-primary-foreground/80 transition-colors hover:text-secondary focus-visible:text-secondary">Contact</Link></li>
+              <li><Link href="/" className="block py-1 text-primary-foreground/80 transition-colors hover:text-amber-300 focus-visible:text-amber-300">Home</Link></li>
+              <li><Link href="/about" className="block py-1 text-primary-foreground/80 transition-colors hover:text-amber-300 focus-visible:text-amber-300">About Us</Link></li>
+              <li><Link href="/crops" className="block py-1 text-primary-foreground/80 transition-colors hover:text-amber-300 focus-visible:text-amber-300">Our Crops</Link></li>
+              <li><Link href="/resources" className="block py-1 text-primary-foreground/80 transition-colors hover:text-amber-300 focus-visible:text-amber-300">Farmer Resources</Link></li>
+              <li><Link href="/contact" className="block py-1 text-primary-foreground/80 transition-colors hover:text-amber-300 focus-visible:text-amber-300">Contact</Link></li>
             </ul>
           </div>
 
@@ -38,7 +39,7 @@ export default function Footer() {
             <h3 className="mb-4 font-serif text-lg font-semibold text-white">Get in touch</h3>
             <div className="space-y-4">
               <div className="flex items-center gap-3 text-primary-foreground/80">
-                <MapPin className="h-5 w-5 shrink-0 text-secondary" />
+                <MapPin className="h-5 w-5 shrink-0 text-amber-300" />
                 <span>Mwea, Kenya</span>
               </div>
 
@@ -46,7 +47,7 @@ export default function Footer() {
                 href="mailto:jamboagrilimited@gmail.com"
                 className="group flex items-center gap-3 text-primary-foreground/80 transition-colors hover:text-white"
               >
-                <Mail className="h-5 w-5 shrink-0 text-secondary" />
+                <Mail className="h-5 w-5 shrink-0 text-amber-300" />
                 <span className="break-all">jamboagrilimited@gmail.com</span>
                 <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
@@ -63,7 +64,15 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/15 py-6 text-center text-sm text-primary-foreground/60">
-          <p>&copy; {new Date().getFullYear()} Jambo Agri Ltd. All rights reserved.</p>
+          <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+            <p>&copy; {new Date().getFullYear()} Jambo Agri Ltd. All rights reserved.</p>
+            <Link
+              href="/privacy"
+              className="rounded-sm underline-offset-4 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Privacy notice
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

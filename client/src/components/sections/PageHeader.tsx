@@ -1,3 +1,5 @@
+import DataSaverImage from "@/components/ui/DataSaverImage";
+
 interface PageHeaderProps {
   eyebrow: string;
   title: string;
@@ -21,10 +23,9 @@ export default function PageHeader({
     <header className="relative isolate overflow-hidden bg-primary py-16 md:py-20">
       {image && (
         <div className="absolute inset-0 -z-10">
-          <img
+          <DataSaverImage
             src={image}
             alt={imageAlt ?? ""}
-            aria-hidden={!imageAlt}
             loading="eager"
             fetchPriority="high"
             decoding="async"
