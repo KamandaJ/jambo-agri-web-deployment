@@ -12,6 +12,7 @@ import SavedCropSummary from "@/components/sections/SavedCropSummary";
 import { ArrowUpRight, BookOpenCheck, CloudSun, Sprout } from "lucide-react";
 import { Link } from "wouter";
 import { useState } from "react";
+import { KENYA_COUNTIES } from "@shared/counties";
 
 const resources = [
   {
@@ -19,7 +20,7 @@ const resources = [
     title: "County weather forecasts",
     organization: "Kenya Meteorological Department",
     description:
-      "Open the latest weekly forecast published by KMD for your selected county.",
+      "Choose a county to open the latest weekly forecast published by KMD for that location.",
     href: "https://meteo.go.ke/our-products/county-forecasts/",
     getHref: getCountyForecastUrl,
     actionLabel: "Open latest county forecast",
@@ -205,8 +206,8 @@ export default function Resources() {
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {resources
                     .filter((resource) => resource.category === category)
-                    .map(
-                      ({
+                    .map((resource) => {
+                      const {
                         title,
                         organization,
                         description,
@@ -214,13 +215,71 @@ export default function Resources() {
                         getHref,
                         actionLabel,
                         icon: Icon,
-                      }) => (
+                      } = resource;
+                      const cardClassName =
+                        "group flex min-h-48 flex-col rounded-2xl border border-border/70 bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+                      if (title === "County weather forecasts") {
+                        return (
+                          <article key={title} className={cardClassName}>
+                            <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
+                              <Icon aria-hidden="true" className="h-5 w-5" />
+                            </span>
+                            <span className="mb-2 text-xs font-bold uppercase tracking-wider text-secondary">
+                              {organization}
+                            </span>
+                            <span className="mb-2 flex items-center justify-between gap-3 font-serif text-xl font-bold text-primary">
+                              {title}
+                            </span>
+                            <span className="leading-relaxed text-muted-foreground">
+                              {description}
+                            </span>
+                            <label
+                              htmlFor="forecast-county"
+                              className="mb-2 mt-4 text-sm font-bold text-primary"
+                            >
+                              Select county
+                            </label>
+                            <select
+                              id="forecast-county"
+                              value={county}
+                              onChange={(event) =>
+                                handleCountyChange(event.target.value)
+                              }
+                              className="min-h-11 w-full rounded-lg border border-input bg-background px-3 py-2 text-base text-foreground"
+                            >
+                              {KENYA_COUNTIES.map((countyName) => (
+                                <option key={countyName} value={countyName}>
+                                  {countyName}
+                                </option>
+                              ))}
+                            </select>
+                            <a
+                              href={getHref ? getHref(county) : href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-2 font-semibold text-white transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                            >
+                              Open latest {county} forecast
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                className="h-4 w-4"
+                              />
+                            </a>
+                            <span className="mt-auto pt-4 text-sm text-muted-foreground">
+                              Official KMD source
+                            </span>
+                          </article>
+                        );
+                      }
+
+                      return (
                         <a
                           key={title}
                           href={getHref ? getHref(county) : href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group flex min-h-48 flex-col rounded-2xl border border-border/70 bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                          className={cardClassName}
                         >
                           <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent text-primary">
                             <Icon aria-hidden="true" className="h-5 w-5" />
@@ -247,8 +306,8 @@ export default function Resources() {
                             </span>
                           </span>
                         </a>
-                      )
-                    )}
+                      );
+                    })}
                 </div>
               </section>
             ))}
