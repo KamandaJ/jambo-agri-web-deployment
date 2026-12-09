@@ -1,6 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageHeader from "@/components/sections/PageHeader";
+import headerImage from "@assets/generated_images/optimized/tissue_culture_header.jpg";
 import CountySeasonalPlanner, {
   getCountyForecastUrl,
   getSavedCounty,
@@ -149,6 +150,8 @@ export default function Resources() {
           eyebrow="Learn and plan"
           title="Farmer Resources"
           description="Use current, authoritative information for local planning. Conditions and recommendations vary by location, crop, variety, and season."
+          image={headerImage}
+          imageAlt="Tissue culture plants growing in a nursery"
         />
 
         <section

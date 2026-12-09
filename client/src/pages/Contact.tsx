@@ -25,6 +25,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { KENYA_COUNTIES } from "@shared/counties";
 import { cropOptions } from "./Crops";
+import headerImage from "@assets/generated_images/optimized/tissue_culture_header.jpg";
 
 const formSchema = z
   .object({
@@ -285,6 +286,8 @@ export default function Contact() {
           eyebrow="Let’s grow together"
           title="We’d love to hear from you"
           description="Tell us what you’re growing and how we can help. Our team is ready to support your next step."
+          image={headerImage}
+          imageAlt="Tissue culture plants growing in a nursery"
         />
 
         <div className="container mx-auto px-4 py-14 md:px-6 md:py-20">

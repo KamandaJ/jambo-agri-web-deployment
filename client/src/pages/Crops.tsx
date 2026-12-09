@@ -33,6 +33,7 @@ import pyrethrumImg from "@assets/generated_images/optimized/healthy_pyrethrum_f
 import coffeeImg from "@assets/generated_images/optimized/fresh_coffee_plant.jpg";
 import roseflowerImg from "@assets/generated_images/optimized/rose_flower.jpg";
 import sweetpotatoImg from "@assets/generated_images/optimized/sweet_potato_vines.jpg";
+import headerImage from "@assets/generated_images/optimized/tissue_culture_header.jpg";
 
 type VarietyProfile = {
   summary: string;
@@ -726,6 +727,8 @@ export default function Crops() {
           eyebrow="Grown with care"
           title="Our Crops"
           description="Browse listed crops and varieties. Availability and farm suitability depend on the specific planting material and local conditions."
+          image={headerImage}
+          imageAlt="Tissue culture plants growing in a nursery"
         />
 
         <section className="container mx-auto px-4 py-12 md:px-6 md:py-16">
