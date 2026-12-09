@@ -167,6 +167,21 @@
   }
 }
 
+#main-content {
+  animation: page-enter 180ms ease-out both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0.96;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Mobile / responsive fixes to avoid overlapping borders and misalignment */
 @layer utilities {
   /* Ensure images never overflow their containers */

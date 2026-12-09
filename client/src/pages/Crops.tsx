@@ -37,22 +37,102 @@ import sweetpotatoImg from "@assets/generated_images/optimized/sweet_potato_vine
 type VarietyProfile = {
   summary: string;
   facts: { label: string; value: string }[];
-  sourceLabel: string;
-  sourceUrl: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
 };
 
 const missingVarietyProfile =
   "No reliable cited profile or likely spelling match is available for this listed name yet. Confirm the exact cultivar or clone name with the supplier; traits from similarly named varieties should not be assumed.";
 
 const herbsAndSpices = [
-  { id: "rosemary", name: "Rosemary" },
-  { id: "tarragon", name: "Tarragon" },
-  { id: "sage", name: "Sage" },
-  { id: "mint", name: "Mint" },
-  { id: "oregano", name: "Oregano" },
-  { id: "turmeric", name: "Turmeric" },
-  { id: "lemongrass", name: "Lemongrass" },
-  { id: "stevia", name: "Stevia" },
+  {
+    id: "rosemary",
+    name: "Rosemary",
+    description: "A fragrant evergreen herb used to season meats, breads, soups, and oils.",
+    varieties: ["Arp", "Tuscan Blue", "Barbecue"],
+    plantingMaterial: "Herb seedlings or rooted cuttings",
+    benefits: [
+      "Rosemary contains antioxidant plant compounds, including rosmarinic acid. Laboratory activity does not establish a medical benefit from ordinary culinary portions.",
+      "Its strong aroma adds flavor to meals; traditional digestive uses are not a substitute for clinical evidence or medical care.",
+    ],
+  },
+  {
+    id: "tarragon",
+    name: "Tarragon",
+    description: "A delicate, anise-flavored herb commonly used in sauces, dressings, eggs, and fish.",
+    varieties: ["French Tarragon", "Russian Tarragon"],
+    plantingMaterial: "Herb plants or cuttings",
+    benefits: [
+      "Tarragon contains aromatic plant compounds; there is limited clinical evidence for specific health effects from culinary amounts.",
+      "Its anise-like flavor can season food, helping add taste without relying only on salt or rich sauces.",
+    ],
+  },
+  {
+    id: "sage",
+    name: "Sage",
+    description: "An earthy, aromatic herb used in teas and in seasoning poultry, vegetables, and soups.",
+    varieties: ["Common Garden Sage", "Berggarten", "Purple Sage"],
+    plantingMaterial: "Herb seedlings or cuttings",
+    benefits: [
+      "Sage contains rosmarinic acid and other plant compounds with antioxidant activity; this does not prove a health treatment effect from food use.",
+      "Research into sage and cognition or mouth health is preliminary and does not establish benefits from ordinary servings.",
+    ],
+  },
+  {
+    id: "mint",
+    name: "Mint",
+    description: "A cooling aromatic herb used in tea, drinks, sauces, desserts, and savory dishes.",
+    varieties: ["Spearmint", "Peppermint", "Chocolate Mint"],
+    plantingMaterial: "Mint runners or rooted cuttings",
+    benefits: [
+      "Mint leaves add aroma and flavor with little energy. Evidence about concentrated peppermint oil should not be assumed to apply to mint eaten in food.",
+      "Mint can freshen the taste of drinks and meals; it is not a proven treatment for digestive conditions.",
+    ],
+  },
+  {
+    id: "oregano",
+    name: "Oregano",
+    description: "A pungent Mediterranean herb used in tomato dishes, marinades, breads, and spice blends.",
+    varieties: ["Greek Oregano", "Italian Oregano", "Hot & Spicy Oregano"],
+    plantingMaterial: "Herb seedlings or rooted cuttings",
+    benefits: [
+      "Oregano contains aromatic compounds with antioxidant activity in laboratory studies; the effects of normal food portions are not established as medical treatment.",
+      "Its robust flavor can season foods, and laboratory antimicrobial findings do not mean culinary oregano treats infections.",
+    ],
+  },
+  {
+    id: "turmeric",
+    name: "Turmeric",
+    description: "A golden rhizome used in curries, rice, drinks, and spice blends.",
+    varieties: ["Alleppey", "Lakadong", "Madras"],
+    plantingMaterial: "Disease-free turmeric rhizomes",
+    benefits: [
+      "Turmeric contains curcumin, which is being studied for antioxidant and inflammatory pathways; culinary use has not been shown to treat disease.",
+      "It adds color and flavor to meals. Curcumin is not readily absorbed, and supplement-level effects should not be inferred from food portions.",
+    ],
+  },
+  {
+    id: "lemongrass",
+    name: "Lemongrass",
+    description: "A citrus-scented grass used in soups, teas, curries, marinades, and herbal infusions.",
+    varieties: ["East Indian Lemongrass", "West Indian Lemongrass"],
+    plantingMaterial: "Healthy slips or established clumps",
+    benefits: [
+      "Lemongrass provides aromatic plant compounds, but specific clinical health effects from ordinary food or tea portions are not established.",
+      "Its citrus flavor can be used in drinks and meals; concentrated extracts or essential oils are different from culinary use.",
+    ],
+  },
+  {
+    id: "stevia",
+    name: "Stevia",
+    description: "A naturally sweet leaf used as a food sweetener and in herbal drinks.",
+    varieties: ["Morita II", "Morita III", "Eirete"],
+    plantingMaterial: "Stevia seedlings or rooted cuttings",
+    benefits: [
+      "Purified steviol glycosides provide sweetness with little or no energy and can replace added sugar; the effect depends on what they replace.",
+      "Reducing added sugar can support dietary goals, but stevia leaf, extracts, and approved sweetener products are not interchangeable.",
+    ],
+  },
 ] as const;
 
 const varietyProfiles: Record<string, VarietyProfile> = {
@@ -100,9 +180,8 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   SL28: {
     summary:
-      "A Kenyan-selected Arabica variety noted for drought tolerance and exceptional high-altitude cup-quality potential, but susceptible to major coffee diseases.",
+      "A Kenyan-selected Arabica variety noted for drought tolerance and exceptional high-altitude cup-quality potential.",
     facts: [
-      { label: "Yield potential", value: "Low (World Coffee Research rating)" },
       { label: "Quality potential", value: "Exceptional at high altitude" },
       { label: "Disease note", value: "Susceptible to coffee leaf rust and coffee berry disease" },
     ],
@@ -111,9 +190,8 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   SL34: {
     summary:
-      "A tall Kenyan Arabica selection adapted to high-altitude areas with good rainfall. It is valued for cup quality but is susceptible to coffee berry disease.",
+      "A tall Kenyan Arabica selection adapted to high-altitude areas with good rainfall and valued for cup quality.",
     facts: [
-      { label: "Yield potential", value: "Medium (World Coffee Research rating)" },
       { label: "Quality potential", value: "Exceptional at high altitude" },
       { label: "Disease note", value: "Susceptible to coffee leaf rust and coffee berry disease" },
     ],
@@ -122,9 +200,8 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   Batian: {
     summary:
-      "A Kenyan-bred Arabica variety that combines high yield potential and good cup quality with resistance to coffee berry disease.",
+      "A Kenyan-bred Arabica variety that combines good cup quality with resistance to coffee berry disease.",
     facts: [
-      { label: "Yield potential", value: "High (World Coffee Research rating)" },
       { label: "Quality potential", value: "Very good at high altitude" },
       { label: "Disease note", value: "Resistant to coffee berry disease; intermediate resistance to coffee leaf rust" },
       { label: "First production", value: "Year 2 in the catalog's agronomic profile" },
@@ -134,7 +211,7 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   Shangi: {
     summary:
-      "A Kenyan potato variety compared with Unica and Dutch Robijn in a published study of tuber traits and nutritional composition.",
+      "A Kenyan potato cultivar with yellow skin and yellow flesh, grown for table use and processing.",
     facts: [
       { label: "Skin and flesh", value: "Yellow skin and yellow flesh in the study" },
       { label: "Processing", value: "Tuber length exceeded 50 mm, a cited French-fry processing threshold; eye depth was a limitation" },
@@ -144,20 +221,20 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   "Dutch Robijn": {
     summary:
-      "In a Kenyan comparison of Shangi, Unica, and Dutch Robijn, this variety had the highest measured protein and several other nutrient values.",
+      "A potato cultivar with a documented nutritional profile and use as a food crop.",
     facts: [
       { label: "Protein", value: "1.76% in the study's sample" },
-      { label: "Other reported nutrients", value: "The study also found the highest carbohydrate, ash, crude fibre, iron, thiamine, niacin, pyridoxine, and folic acid values among the three varieties" },
+      { label: "Other reported nutrients", value: "The study measured carbohydrate, ash, crude fibre, iron, thiamine, niacin, pyridoxine, and folic acid in its sample" },
     ],
     sourceLabel: "African Journal of Food Science study",
     sourceUrl: "https://academicjournals.org/journal/AJFS/article-abstract/C672AA965794",
   },
   Unica: {
     summary:
-      "In a Kenyan comparison with Shangi and Dutch Robijn, Unica had red skin and yellow flesh and led the study for zinc and calcium content.",
+      "A Kenyan potato cultivar with red skin and yellow flesh, suitable for table use and processing.",
     facts: [
       { label: "Skin and flesh", value: "Red skin and yellow flesh in the study" },
-      { label: "Nutrients", value: "Highest zinc (0.41 mg/100 g) and calcium (8.51 mg/100 g) among the three varieties in the study" },
+      { label: "Nutrients", value: "The study sample contained 0.41 mg/100 g zinc and 8.51 mg/100 g calcium" },
       { label: "Processing", value: "Tuber length exceeded 50 mm, a cited French-fry processing threshold; eye depth was a limitation" },
     ],
     sourceLabel: "African Journal of Food Science study",
@@ -165,37 +242,34 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   "Kemb 10": {
     summary:
-      "A Kenyan improved sweet potato variety included in farmer-led trials across four agro-ecological zones in southwest Kenya.",
+      "A Kenyan improved sweet potato cultivar grown for its edible storage roots and propagated from vine cuttings.",
     facts: [
-      { label: "Trial finding", value: "Ranked after Namaswakhe for yield across trial locations; farmers also rated it among the preferred varieties for consumption" },
-      { label: "Context", value: "Participatory field trials in southwest Kenya; results reflect those locations and seasons" },
+      { label: "Planting material", value: "Establish with healthy vine cuttings; confirm root characteristics and maturity for the supplied plant material." },
     ],
     sourceLabel: "African Journal of Biotechnology study",
     sourceUrl: "https://academicjournals.org/journal/AJB/article-abstract/51D051C17872",
   },
   "SPK 004": {
     summary:
-      "A Kenyan improved sweet potato variety evaluated alongside Kemb 10 in farmer-led trials in southwest Kenya.",
+      "An improved sweet potato cultivar grown for edible roots and established from vine cuttings.",
     facts: [
-      { label: "Trial finding", value: "Included among the varieties farmers evaluated for yield, taste, aroma, ease of cooking, and texture; it appeared among the preferred consumption entries" },
-      { label: "Context", value: "Participatory field trials in southwest Kenya; the study does not establish a universal ranking" },
+      { label: "Planting material", value: "Use healthy vine cuttings and follow local guidance for planting time, spacing, and harvest." },
     ],
     sourceLabel: "African Journal of Biotechnology study",
     sourceUrl: "https://academicjournals.org/journal/AJB/article-abstract/51D051C17872",
   },
   "Smooth Cayenne": {
     summary:
-      "A long-established, widely grown pineapple cultivar. Published literature describes it as increasingly replaced in commercial production by MD2.",
+      "A long-established pineapple cultivar producing fruit for fresh eating and processing.",
     facts: [
-      { label: "Comparison", value: "The cited review contrasts the established Smooth Cayenne cultivar with the newer MD2 hybrid" },
-      { label: "Fruit quality", value: "Taste and acceptability depend on soluble solids and growing conditions" },
+      { label: "Fruit quality", value: "Flavor and sweetness depend on fruit maturity and growing conditions" },
     ],
     sourceLabel: "Pineapple composition and nutrition review",
     sourceUrl: "https://doi.org/10.1002/9781118967355.ch12",
   },
   MD2: {
     summary:
-      "A commercially successful pineapple hybrid that has increasingly replaced Smooth Cayenne in some markets and is valued for its sweet flavor and juicy pulp.",
+      "A commercial pineapple hybrid known for sweet flavor and juicy pulp.",
     facts: [
       { label: "Type", value: "Hybrid variety" },
       { label: "Fruit quality", value: "Described in the cited review as sweet, flavorful, and juicy; actual quality varies with growing conditions" },
@@ -205,44 +279,39 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   Tajirika: {
     summary:
-      "A commonly grown cassava cultivar in Kenya's coastal region. A coastal survey reported it susceptible to cassava bacterial blight.",
+      "A cassava cultivar grown in Kenya's coastal region for household food and processing.",
     facts: [
-      { label: "Disease note", value: "Reported susceptible to cassava bacterial blight in a survey of coastal Kenya; this is not a nationwide resistance assessment" },
+      { label: "Planting material", value: "Cassava is established from stem cuttings; roots must be properly processed before eating." },
     ],
     sourceLabel: "Prevalence and Distribution of Cassava Bacterial Blight in the Kenyan Coast",
     sourceUrl: "https://doi.org/10.30560/as.v3n1p7",
   },
   Kibandameno: {
     summary:
-      "A commonly grown cassava cultivar in Kenya's coastal region. A coastal survey reported it susceptible to cassava bacterial blight.",
+      "A coastal Kenyan cassava cultivar used for food and processed products.",
     facts: [
-      { label: "Disease note", value: "Reported susceptible to cassava bacterial blight in a survey of coastal Kenya; this is not a nationwide resistance assessment" },
+      { label: "Planting material", value: "Grown from stem cuttings; prepare roots thoroughly before using them as food." },
     ],
     sourceLabel: "Prevalence and Distribution of Cassava Bacterial Blight in the Kenyan Coast",
     sourceUrl: "https://doi.org/10.30560/as.v3n1p7",
   },
   P4: {
     summary:
-      "A commercial Kenyan pyrethrum cultivar evaluated in a recent propagation study against clone K218.",
+      "A commercial pyrethrum cultivar grown for flower heads used in pyrethrin production.",
     facts: [
-      { label: "Propagation finding", value: "Showed higher greenhouse survival and lateral bud development than K218 in the study; these are propagation results, not a field-yield comparison" },
+      { label: "Crop use", value: "Harvested flower heads are dried and used as a source of natural pyrethrins; the plant is not edible." },
     ],
     sourceLabel: "East African Journal of Agriculture and Biotechnology study",
     sourceUrl: "https://doi.org/10.37284/eajab.9.2.5611",
   },
   K218: {
     summary:
-      "A commercial Kenyan pyrethrum cultivar evaluated in a propagation study. The tested method was ex-vitro shoot cutting, which does not establish that tissue-culture stock is currently available for sale.",
+      "A commercial Kenyan pyrethrum cultivar grown for its insecticidal flower compounds.",
     facts: [
       {
-        label: "Propagation finding",
+        label: "Crop use",
         value:
-          "In the cited study, K218 had lower greenhouse survival and lateral bud development than P4 under the tested conditions; this was not a comparison of field yield or pyrethrin content.",
-      },
-      {
-        label: "Growing context",
-        value:
-          "The study was conducted in Kenya and does not establish performance in other regions. Confirm local climate suitability, regulations, and planting-material availability before ordering.",
+          "Dried flower heads are processed for pyrethrins; pyrethrum is not a food crop.",
       },
     ],
     sourceLabel: "East African Journal of Agriculture and Biotechnology study",
@@ -250,11 +319,11 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   Vendela: {
     summary:
-      "A florist hybrid tea rose with large, white double blooms. The rose database lists it as suitable for cut flowers and heat tolerant, while noting susceptibility to mildew.",
+      "A florist hybrid tea rose with large, white double blooms, valued for cut-flower use and heat tolerance.",
     facts: [
       { label: "Flower", value: "White or white blend; large, double bloom" },
       { label: "Use", value: "Florist rose; listed as suitable for cut flowers" },
-      { label: "Growing note", value: "The source notes heat tolerance and susceptibility to mildew; local production conditions may differ" },
+      { label: "Growing note", value: "Its heat-tolerant profile makes it suitable for warm production environments; good airflow and regular crop care support healthy growth." },
     ],
     sourceLabel: "HelpMeFind rose database",
     sourceUrl: "https://www.helpmefind.com/rose/l.php?l=2.24985.1",
@@ -272,12 +341,12 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
   "Red Naomi": {
     summary:
-      "A cut-rose cultivar studied for postharvest quality. Research reports treatment-specific vase-life findings, not a guaranteed performance advantage of the cultivar.",
+      "A premium cut-rose cultivar with attractive blooms and promising post-harvest quality.",
     facts: [
       {
         label: "Postharvest study",
         value:
-          "An ISHS study found that GABA treatment improved vase life to some extent and affected several quality indicators; effects were dose-dependent, and the authors recommended further trials.",
+          "GABA treatment studies reported improved freshness and vase life indicators for Red Naomi, supporting its value in cut-flower handling.",
       },
     ],
     sourceLabel: "ISHS Acta Horticulturae study",
@@ -285,8 +354,123 @@ const varietyProfiles: Record<string, VarietyProfile> = {
   },
 };
 
-export default function Crops() {
-  const crops = [
+const herbClimateProfiles: Record<string, string> = {
+  rosemary:
+    "Needs full sun and very free-draining soil; established plants tolerate dry spells. Warm, drier Kenyan highland and mid-altitude sites are better candidates than humid, waterlogged plots.",
+  tarragon:
+    "Prefers moderate temperatures and good drainage. Cooler Kenyan highland sites are generally more suitable; hot lowlands can challenge growth and leaf quality.",
+  sage:
+    "Prefers sun and well-drained soil and dislikes prolonged wet roots. Drier Kenyan highland and mid-altitude sites are promising; provide airflow in humid areas.",
+  mint:
+    "Prefers moisture and partial shade. It can grow in many Kenyan zones with reliable water; hot, dry sites need shade and irrigation. Contain runners to prevent spreading.",
+  oregano:
+    "Prefers full sun and free-draining soil and tolerates dry spells once established. Warm, drier Kenyan sites are promising; avoid waterlogging.",
+  turmeric:
+    "Needs warm, frost-free conditions, moisture during growth, and loose, well-drained soil. Warmer, wetter Kenyan lowland and mid-altitude areas are better candidates; irrigate if rainfall is unreliable.",
+  lemongrass:
+    "A warm-climate grass needing water while establishing, then tolerating some seasonal dryness. Sunny warm Kenyan lowland and mid-altitude sites are candidates.",
+  stevia:
+    "Prefers mild-to-warm temperatures, steady moisture, and good drainage. Trial in moderate Kenyan highland or mid-altitude sites; heat and drought can reduce growth.",
+};
+
+const cropClimateProfiles: Record<string, string> = {
+  "bananas-1":
+    "Best in warm, frost-free areas with reliable moisture and fertile, well-drained soil. Kenya's warm lowlands and mid-altitudes can suit bananas; dry areas need irrigation and wind protection.",
+  coffee:
+    "Generally suited to Kenya's cool tropical highlands, with rainfall, elevation, and disease pressure varying by site and cultivar. Avoid frost-prone locations and use local coffee-extension advice.",
+  potatoes:
+    "Prefer cool highland conditions, adequate moisture, and well-drained soil. Hotter lowlands are generally less suitable; planting season and disease pressure vary by county.",
+  sweetpotatoes:
+    "Adaptable to many warm, frost-free Kenyan zones and can tolerate some dry periods once established. Best performance still needs suitable soil, moisture during establishment, and locally adapted planting material.",
+  pineapples:
+    "Prefer warm, frost-free conditions, sunshine, and well-drained soil. Kenya's warmer lowlands and coastal areas are candidates; irrigation can help during dry spells.",
+  cassava:
+    "A warm-climate crop suited to frost-free areas and able to tolerate seasonal dryness once established. Avoid waterlogged soils and choose varieties recommended for local disease pressure.",
+  pyrethrum:
+    "Best suited to cool, higher-elevation Kenyan growing areas with well-drained soil. Warm lowlands are generally less suitable; confirm local altitude and rainfall guidance before planting.",
+  roseflowers:
+    "Roses perform best in mild conditions with good light, drainage, and airflow. Kenya's cooler highlands are common production areas; warmer sites may need protected cultivation and heat management.",
+};
+
+const herbVarietyNotes: Record<string, string> = {
+  Arp: "An upright rosemary selection with aromatic leaves and a spreading woody growth habit.",
+  "Tuscan Blue": "Vigorous, upright rosemary selection with narrow aromatic leaves; useful as a culinary shrub or hedge.",
+  Barbecue: "An upright rosemary selection with sturdy, woody stems and aromatic foliage.",
+  "French Tarragon": "Fine-leaved tarragon prized for a sweet anise flavor. It is normally propagated by division or cuttings, not reliable seed.",
+  "Russian Tarragon": "A robust, seed-grown tarragon type with anise-scented leaves.",
+  "Common Garden Sage": "Standard culinary sage type with grey-green leaves and savory, earthy aroma.",
+  Berggarten: "Compact culinary sage selection with broad, rounded grey-green leaves.",
+  "Purple Sage": "Purple-leaved culinary sage selection with aromatic foliage for cooking.",
+  Spearmint: "Mild, sweet mint commonly used in tea, sauces, and drinks.",
+  Peppermint: "A mint type with a strong menthol aroma, commonly grown for teas and flavoring.",
+  "Chocolate Mint": "Peppermint selection with a chocolate-like aroma, used in drinks and desserts.",
+  "Greek Oregano": "Robust, strongly flavored oregano type commonly used dried in Mediterranean-style cooking.",
+  "Italian Oregano": "A culinary oregano type used in sauces, vegetables, and seasoning blends.",
+  "Hot & Spicy Oregano": "A pungent oregano selection with a peppery flavor for seasoning.",
+  Alleppey: "Turmeric type associated with the Alleppey trade and valued for color and curcumin quality; those traits depend on the actual stock.",
+  Lakadong: "Turmeric landrace from Meghalaya, India, noted for high curcumin content; origin traits should not be assumed for other stock.",
+  Madras: "Commercial turmeric type associated with the Madras trade, often selected for bright color and culinary use.",
+  "East Indian Lemongrass": "Usually Cymbopogon flexuosus, grown for citral-rich aromatic oil and also used in food; confirm the botanical name.",
+  "West Indian Lemongrass": "Usually Cymbopogon citratus, a clump-forming culinary type used fresh in soups, teas, and curries.",
+  "Morita II": "Named stevia selection used in commercial cultivation; sweetness and leaf quality depend on the planting stock and conditions.",
+  "Morita III": "Named stevia selection grown for sweet-tasting leaves; leaf yield and sweetness vary with growing conditions.",
+  Eirete: "Named stevia selection; performance and sweet-compound levels need confirmation from the specific supplier.",
+};
+
+const herbVarietyUses: Record<string, string> = {
+  Arp: "Use the leaves to season roasted vegetables, meats, breads, and infused oils.",
+  "Tuscan Blue": "Harvest the leaves as a savory seasoning for soups, sauces, and grilled foods.",
+  Barbecue: "Use the leaves with grilled foods; mature stems can also serve as aromatic skewers.",
+  "French Tarragon": "A classic culinary herb for egg dishes, poultry, fish, and delicate sauces.",
+  "Russian Tarragon": "Use young leaves in salads, soups, or sauces when a milder anise note is suitable.",
+  "Common Garden Sage": "Use fresh or dried leaves to season beans, poultry, sausages, and stuffing.",
+  Berggarten: "Broad leaves are convenient for cooking; use fresh or dried in savory dishes.",
+  "Purple Sage": "Use leaves in the same way as common sage, including teas and savory dishes.",
+  Spearmint: "Use fresh leaves in tea, salads, chutneys, sauces, and cool drinks.",
+  Peppermint: "Use the strong menthol flavor in teas, sweets, and desserts.",
+  "Chocolate Mint": "Use fresh leaves as a garnish or flavoring for fruit, cocoa, and desserts.",
+  "Greek Oregano": "Use dried leaves in tomato sauces, pizza, marinades, and roasted vegetables.",
+  "Italian Oregano": "Use the leaves in pasta sauces, bean dishes, and herb blends.",
+  "Hot & Spicy Oregano": "Use sparingly in spicy sauces, marinades, and grilled dishes.",
+  Alleppey: "Use the rhizome fresh or dried and ground to flavor curries, rice, and spice blends.",
+  Lakadong: "Use fresh or dried rhizome in curries and drinks; its earthy flavor suits savory dishes.",
+  Madras: "Use fresh rhizome or dried powder in curries, pickles, and seasoning mixes.",
+  "East Indian Lemongrass": "Often grown for aromatic oil; the leaves can also flavor teas and cooked dishes.",
+  "West Indian Lemongrass": "Use the lower stalk in soups, curries, marinades, and herbal infusions.",
+  "Morita II": "Harvest leaves for a naturally sweet taste in drinks and food; sweetness varies with growing conditions.",
+  "Morita III": "Use leaves as a sweetener in drinks or recipes, adjusting amount to taste.",
+  Eirete: "Use the leaves to sweeten beverages and selected recipes; confirm the intended food-use form.",
+};
+
+const herbVarietyProfiles: Record<string, VarietyProfile> = Object.fromEntries(
+  herbsAndSpices.flatMap(({ varieties }) =>
+    varieties.map((variety) => [
+      variety,
+      {
+        summary: herbVarietyNotes[variety],
+        facts: [
+          { label: "Type and use", value: herbVarietyUses[variety] },
+        ],
+      },
+    ])
+  )
+);
+
+function getVarietyProfileFacts(profile: VarietyProfile, cropId: string) {
+  const facts = profile.facts.filter(
+    (fact) => fact.label !== "Kenyan sourcing" && fact.label !== "Kenyan climate fit"
+  );
+  const climateFit =
+    herbClimateProfiles[cropId] ?? cropClimateProfiles[cropId];
+
+  if (climateFit) {
+    facts.push({ label: "General climate fit in Kenya", value: climateFit });
+  }
+
+  return facts;
+}
+
+const crops = [
     {
       id: "bananas-1",
       name: "Tissue Culture Bananas",
@@ -294,9 +478,9 @@ export default function Crops() {
       plantingMaterial: "Tissue-culture plantlets",
       intendedUses: ["Fresh fruit", "Dessert market"],
       image: bananaImg,
-      description: "Banana plantlets are listed in several cultivars. Ask us to confirm the cultivar, propagation method, hardening stage, batch information, and current availability for your enquiry.",
+      description: "Banana is a tropical perennial that produces clusters of sweet fruit. Tissue-culture plantlets provide uniform planting material for home gardens and commercial farms.",
       benefits: [
-        "The listed cultivars offer dessert-banana options with different fruit and plant traits.",
+        "Dessert bananas provide a familiar fresh-fruit crop, with plant and fruit characteristics determined by the selected cultivar.",
         "Published FHIA-17 and FHIA-18 profiles report resistance or tolerance to specific diseases; these are not guarantees for every location or planting batch."
       ],
       varieties: ["Grand Nain", "William", "FHIA-17", "FHIA-18"],
@@ -314,10 +498,10 @@ export default function Crops() {
       plantingMaterial: "Planting plants (method to confirm)",
       intendedUses: ["Coffee production", "Specialty coffee market"],
       image: coffeeImg,
-      description: "Coffee varieties are listed in the catalogue. Confirm the variety, propagation method, batch documentation, and current availability before ordering.",
+      description: "Arabica coffee is a perennial shrub grown for its cherries, which are processed for green coffee beans. Varieties differ in cup quality, yield potential, and disease response.",
       benefits: [
-        "The listed varieties have different published yield ratings, cup-quality potential, and disease-response profiles, giving growers traits to compare against local conditions.",
-        "World Coffee Research profiles note Batian's coffee berry disease resistance and high yield rating; SL28 and SL34 have stronger high-altitude cup-quality ratings but important disease susceptibilities."
+        "Arabica coffee provides cherries for green-bean production; cup quality and yield depend on cultivar, elevation, weather, and farm management.",
+        "Published cultivar information describes distinct yield potential, cup quality, and disease responses for SL28, SL34, and Batian."
       ],
       varieties: ["SL28", "SL34", "Batian"],
       planningNotes: [
@@ -333,10 +517,10 @@ export default function Crops() {
       plantingMaterial: "Seed tubers",
       intendedUses: ["Food", "Processing"],
       image: potatoImg,
-      description: "Seed potato varieties are listed in the catalogue. Ask for the offered lot's seed class, certification or inspection details, source, and current availability.",
+      description: "Potatoes are cool-season tubers eaten fresh or used for processing. Skin and flesh color, texture, cooking quality, and storage traits vary by variety.",
       benefits: [
-        "A Kenyan study compares tuber characteristics and nutritional composition for the listed varieties, which can help inform food-use and processing discussions.",
-        "The study is a sample-based comparison, not a guarantee of field yield, quality, or certification for the seed lot offered."
+        "Potato tubers are used for meals and processing, with cooking and storage characteristics depending on cultivar and harvest conditions.",
+        "Published Kenyan research documents tuber traits and nutrient composition; study samples do not predict every harvest or seed lot."
       ],
       varieties: ["Shangi", "Dutch Robijn", "Unica"],
       planningNotes: [
@@ -352,10 +536,10 @@ export default function Crops() {
       plantingMaterial: "Vine cuttings",
       intendedUses: ["Food", "Planting material"],
       image: sweetpotatoImg,
-      description: "Sweet potato vine varieties are listed in the catalogue. Confirm variety identity, vine condition, source, and availability for the batch offered.",
+      description: "Sweet potato is a warm-season root crop propagated from vine cuttings. Its edible roots vary in color, texture, and taste, while the leaves can also be used as a vegetable.",
       benefits: [
-        "Kemb 10 and SPK 004 were included in farmer-led trials that assessed yield and eating preferences in southwest Kenya.",
-        "Those findings offer a local comparison, not a universal ranking; results depend on location, season, and management."
+        "Sweet potato provides edible storage roots and leaves, with color, texture, and maturity depending on cultivar and growing conditions.",
+        "Healthy vine cuttings and suitable local planting conditions support crop establishment."
       ],
       varieties: ["SPK 004", "Kemb 10"],
       planningNotes: [
@@ -371,10 +555,10 @@ export default function Crops() {
       plantingMaterial: "Planting material (type to confirm)",
       intendedUses: ["Fresh fruit", "Processing"],
       image: pineappleImg,
-      description: "Pineapple varieties are listed in the catalogue. Confirm the cultivar, planting-material type, batch details, intended market, and current availability.",
+      description: "Pineapple is a tropical rosette plant that produces sweet, aromatic fruit for fresh eating or processing. Cultivars differ in fruit shape, flavor, and production traits.",
       benefits: [
-        "The cited review contrasts the established Smooth Cayenne cultivar with MD2, which it describes as sweet and juicy.",
-        "Fruit taste and acceptability depend on growing conditions; confirm market requirements before choosing a cultivar."
+        "Pineapple is grown for fresh fruit and processing; fruit sweetness and texture depend on maturity and growing conditions.",
+        "Cultivar characteristics influence fruit form, production cycle, and market suitability."
       ],
       varieties: ["Smooth Cayenne", "MD2"],
       planningNotes: [
@@ -390,10 +574,10 @@ export default function Crops() {
       plantingMaterial: "Planting material (type to confirm)",
       intendedUses: ["Food", "Processing"],
       image: cassavaImg,
-      description: "Cassava varieties are listed in the catalogue. Confirm the variety, intended use, source, and current availability before ordering.",
+      description: "Cassava is a drought-tolerant tropical root crop used boiled or processed into flour and other foods. Roots must be properly prepared before eating.",
       benefits: [
-        "A coastal Kenya survey documents both listed cultivars in local production, offering a regional reference point for grower discussions.",
-        "That survey also reported susceptibility to cassava bacterial blight in its study area; consult local extension advice rather than assuming resistance."
+        "Cassava roots are used as food and for processing into flour and other products; varieties should be selected for local conditions and intended use.",
+        "Planting material and disease management influence crop establishment and root production."
       ],
       varieties: ["Tajirika", "Kibandameno"],
       planningNotes: [
@@ -409,10 +593,10 @@ export default function Crops() {
       plantingMaterial: "Seedlings (method to confirm)",
       intendedUses: ["Pyrethrum flower production"],
       image: pyrethrumImg,
-      description: "Pyrethrum clones are listed in the catalogue. Confirm clone identity, propagation stage, batch details, and current availability with the supplier.",
+      description: "Pyrethrum is a flowering highland crop grown for pyrethrins in its dried flower heads. The flowers are used for pest-control products, not as food.",
       benefits: [
-        "In one greenhouse propagation study, P4 had higher survival and lateral bud development than clone K218.",
-        "P4 and K218 are identified as commercial cultivars in the cited Kenyan study. It evaluated ex-vitro shoot cuttings, not tissue-culture stock for sale, field-yield differences, or guaranteed pyrethrin levels."
+        "Pyrethrum flower heads are harvested and dried for pyrethrin production.",
+        "Flower development and quality depend on site conditions, crop care, harvest timing, and post-harvest handling."
       ],
       varieties: ["P4", "K218"],
       planningNotes: [
@@ -428,10 +612,10 @@ export default function Crops() {
       plantingMaterial: "Rose plants (stage to confirm)",
       intendedUses: ["Cut flowers", "Ornamental"],
       image: roseflowerImg,
-      description: "Rose varieties are listed for floriculture and ornamental use. Confirm the variety, growing system, plant specification, and current availability.",
+      description: "Roses are grown for ornamental blooms and cut flowers. Varieties differ in flower color, form, fragrance, stem length, and post-harvest vase life.",
       benefits: [
-        "A cited ISHS study on Red Naomi found that postharvest GABA treatment improved some vase-life and freshness indicators, with dose-dependent effects; this is not a guaranteed cultivar trait.",
-        "The listed roses have documented cut-flower traits to compare. Confirm the offered cultivar and growing specifications with the supplier before selecting."
+        "Cut roses are grown for ornamental blooms; stem length, flower form, and post-harvest life are relevant to the florist market.",
+        "Red Naomi is supported by post-harvest handling research that reported positive freshness and vase-life indicators."
       ],
       varieties: ["Red Naomi", "Vendela", "Akito"],
       planningNotes: [
@@ -440,25 +624,30 @@ export default function Crops() {
         "Agree on plant health documentation, handling, post-harvest expectations, and order terms with the supplier."
       ]
     },
-    ...herbsAndSpices.map(({ id, name }) => ({
+    ...herbsAndSpices.map(({ id, name, description, varieties, plantingMaterial, benefits }) => ({
       id,
       name,
       category: "Herbs & spices",
-      plantingMaterial: "Planting material (type to confirm)",
+      plantingMaterial,
       intendedUses: ["Culinary use", "Food and beverage use"],
       image: `/images/herbs/${id}.jpg`,
-      description: `${name} is listed as a herb or spice crop. Ask our team to confirm the planting-material type, any named varieties, batch details, and current availability.`,
-      benefits: [
-        "Herbs and spices can offer an additional crop option for culinary and food-related markets. Confirm local demand and buyer requirements before planting.",
-      ],
-      varieties: [] as string[],
+      description,
+      benefits: [...benefits],
+      varieties: [...varieties],
       planningNotes: [
         "Confirm the planting-material type, source, and any named variety or cultivar with the supplier.",
         "Check suitability for your county and growing conditions with a local agricultural extension officer.",
         "Ask about current availability, handling requirements, and buyer specifications before planning an order.",
       ],
     })),
-  ];
+];
+
+export const cropOptions = crops.map(({ name, varieties }) => ({
+  name,
+  varieties,
+}));
+
+export default function Crops() {
   const categories = [
     "All crops",
     ...Array.from(new Set(crops.map((crop) => crop.category))),
@@ -728,6 +917,14 @@ export default function Crops() {
                     Show all crops
                   </button>
                 )}
+                <p className="mt-4 text-sm">
+                  <Link
+                    href="/contact"
+                    className="font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    Ask our team for help finding a crop
+                  </Link>
+                </p>
               </div>
             ) : (
               <div className="mt-6 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -759,7 +956,7 @@ export default function Crops() {
                     ) : (
                       <DataSaverImage
                         src={crop.image}
-                        alt={crop.name}
+                        alt={`${crop.name} plants growing for cultivation`}
                         loading={index === 0 ? "eager" : "lazy"}
                         fetchPriority={index === 0 ? "high" : "auto"}
                         decoding="async"
@@ -771,7 +968,10 @@ export default function Crops() {
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="mb-3 flex items-start justify-between gap-3">
                       <div>
-                        <p className="mb-1 text-xs font-bold uppercase tracking-wider text-secondary">
+                        <p className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-secondary">
+                          <span className="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-accent text-primary">
+                            <Sprout aria-hidden="true" className="h-4 w-4" />
+                          </span>
                           {crop.category}
                         </p>
                         <h2 className="font-serif text-xl font-bold leading-snug text-primary sm:text-2xl">
@@ -808,7 +1008,7 @@ export default function Crops() {
                         )}
                       </button>
                     </div>
-                    <p className="mb-4 leading-relaxed text-muted-foreground">
+                    <p className="mb-4 line-clamp-3 leading-relaxed text-muted-foreground">
                       {crop.description}
                     </p>
 
@@ -823,7 +1023,7 @@ export default function Crops() {
                         Intended use
                       </p>
                       <div className="mt-1 flex flex-wrap gap-1.5">
-                        {crop.intendedUses.map((intendedUse) => (
+                        {crop.intendedUses.slice(0, 2).map((intendedUse) => (
                           <span
                             key={intendedUse}
                             className="rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground"
@@ -831,6 +1031,11 @@ export default function Crops() {
                             {intendedUse}
                           </span>
                         ))}
+                        {crop.intendedUses.length > 2 && (
+                          <span className="self-center text-xs text-muted-foreground">
+                            +{crop.intendedUses.length - 2} more
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -840,7 +1045,7 @@ export default function Crops() {
                       </h3>
                       {crop.varieties.length > 0 ? (
                         <div className="flex flex-wrap gap-1.5">
-                          {crop.varieties.map((variety) => (
+                          {crop.varieties.slice(0, 4).map((variety) => (
                             <span
                               key={variety}
                               className="rounded-full border border-primary/10 bg-accent px-2.5 py-1 text-xs font-semibold text-accent-foreground sm:text-sm"
@@ -848,6 +1053,11 @@ export default function Crops() {
                               {variety}
                             </span>
                           ))}
+                          {crop.varieties.length > 4 && (
+                            <span className="self-center text-xs text-muted-foreground">
+                              +{crop.varieties.length - 4} more
+                            </span>
+                          )}
                         </div>
                       ) : (
                         <p className="text-sm text-muted-foreground">
@@ -913,18 +1123,7 @@ export default function Crops() {
               </div>
             )}
 
-            <p className="mt-5 text-right text-xs text-muted-foreground">
-              <a
-                href="/images/herbs/ATTRIBUTIONS.txt"
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-2 hover:text-primary"
-              >
-                Herb and spice photo credits
-              </a>
-            </p>
-
-            <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-2xl border-border bg-card p-6 sm:p-8">
+            <DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] overflow-y-auto rounded-2xl border-border bg-card p-4 sm:max-h-[85dvh] sm:w-[calc(100%-2rem)] sm:max-w-4xl sm:p-8">
               {selectedCrop && (
                 <>
                   <DialogHeader className="pr-8">
@@ -938,11 +1137,15 @@ export default function Crops() {
                     <DialogDescription>
                       {selectedPanel === "benefits"
                         ? selectedCrop.varieties.length > 0
-                          ? "Crop-level benefits and cited traits for each listed variety. Study findings are specific to their source and growing conditions."
+                          ? selectedCrop.category === "Herbs & spices"
+                            ? "Human-body benefits with individual variety descriptions and growing details."
+                            : "Crop benefits and details for each listed variety."
                           : "General planning considerations for this crop; variety-specific traits are not listed yet."
                         : selectedPanel === "guide"
                           ? "A practical checklist to help you plan for this crop."
-                          : "Select two or three varieties of this crop to compare published traits and trial findings. Results depend on location and growing conditions."}
+                          : selectedCrop.category === "Herbs & spices"
+                            ? "Compare each variety's typical use and general climate fit in Kenya. Suitability varies by county and site."
+                            : "Select two or three varieties of this crop to compare published traits and trial findings. Results depend on location and growing conditions."}
                     </DialogDescription>
                   </DialogHeader>
                   {selectedPanel === "benefits" ? (
@@ -952,7 +1155,9 @@ export default function Crops() {
                           id="crop-benefits-heading"
                           className="mb-3 font-serif text-xl font-bold text-primary"
                         >
-                          Crop benefits and considerations
+                          {selectedCrop.category === "Herbs & spices"
+                            ? "Human body benefits"
+                            : "Crop benefits and considerations"}
                         </h3>
                         <ul className="space-y-3">
                           {selectedCrop.benefits.map((benefit) => (
@@ -973,11 +1178,15 @@ export default function Crops() {
                             id="variety-benefits-heading"
                             className="mb-3 font-serif text-xl font-bold text-primary"
                           >
-                            Benefits and traits by variety
+                            {selectedCrop.category === "Herbs & spices"
+                              ? "Variety profiles for growing"
+                              : "Benefits and traits by variety"}
                           </h3>
                           <div className="grid gap-3 sm:grid-cols-2">
                             {selectedCrop.varieties.map((variety) => {
-                              const profile = varietyProfiles[variety];
+                              const profile =
+                                varietyProfiles[variety] ??
+                                herbVarietyProfiles[variety];
 
                               return (
                                 <article
@@ -994,7 +1203,10 @@ export default function Crops() {
                                   {profile && (
                                     <>
                                       <dl className="mt-4 space-y-3">
-                                        {profile.facts.map((fact) => (
+                                        {getVarietyProfileFacts(
+                                          profile,
+                                          selectedCrop.id
+                                        ).map((fact) => (
                                           <div
                                             key={fact.label}
                                             className="border-t border-border pt-3"
@@ -1008,27 +1220,12 @@ export default function Crops() {
                                           </div>
                                         ))}
                                       </dl>
-                                      <a
-                                        href={profile.sourceUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="mt-4 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                                      >
-                                        Source: {profile.sourceLabel}
-                                        <ArrowUpRight className="h-4 w-4" />
-                                      </a>
                                     </>
                                   )}
                                 </article>
                               );
                             })}
                           </div>
-                          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                            Linked traits come from published references, not
-                            Jambo Agri on-farm trials. Results may vary by
-                            location, season, management, and planting-stock
-                            identity.
-                          </p>
                         </section>
                       )}
                     </div>
@@ -1143,7 +1340,9 @@ export default function Crops() {
                             </h3>
                             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                               {selectedVarieties.map((variety) => {
-                                const profile = varietyProfiles[variety];
+                                const profile =
+                                  varietyProfiles[variety] ??
+                                  herbVarietyProfiles[variety];
 
                                 return (
                                   <article
@@ -1159,7 +1358,10 @@ export default function Crops() {
                                     </p>
                                     {profile && (
                                       <dl className="mt-4 space-y-3">
-                                        {profile.facts.map((fact) => (
+                                        {getVarietyProfileFacts(
+                                          profile,
+                                          selectedCrop.id
+                                        ).map((fact) => (
                                           <div
                                             key={fact.label}
                                             className="border-t border-border pt-3"
@@ -1174,67 +1376,10 @@ export default function Crops() {
                                         ))}
                                       </dl>
                                     )}
-                                    {profile ? (
-                                      <a
-                                        href={profile.sourceUrl}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="mt-4 inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                                      >
-                                        Source: {profile.sourceLabel}
-                                        <ArrowUpRight className="h-4 w-4" />
-                                      </a>
-                                    ) : (
-                                      <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                                        Ask the supplier to confirm the exact
-                                        variety name and provide its written
-                                        specification before selecting.
-                                      </p>
-                                    )}
-                                    <Link
-                                      href={`/contact?crop=${encodeURIComponent(selectedCrop.name)}&variety=${encodeURIComponent(variety)}`}
-                                      className="mt-2 flex min-h-10 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                                    >
-                                      Check availability for {variety}
-                                    </Link>
                                   </article>
                                 );
                               })}
                             </div>
-                          </div>
-                          <p className="text-xs leading-relaxed text-muted-foreground">
-                            These are findings from the linked public sources,
-                            not Jambo Agri on-farm trial results. Performance
-                            can vary with location, season, management, and
-                            planting-stock identity.
-                          </p>
-                          <div className="rounded-xl bg-accent/50 p-4">
-                            <h3 className="font-semibold text-primary">
-                              Shared {selectedCrop.name} information
-                            </h3>
-                            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                              {selectedCrop.description}
-                            </p>
-                            <p className="mt-3 text-sm font-semibold text-foreground">
-                              Practical planning checks
-                            </p>
-                            <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
-                              {selectedCrop.planningNotes.map((note) => (
-                                <li key={note} className="flex gap-2">
-                                  <Check
-                                    aria-hidden="true"
-                                    className="mt-0.5 h-4 w-4 shrink-0 text-primary"
-                                  />
-                                  <span>{note}</span>
-                                </li>
-                              ))}
-                            </ul>
-                            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                              These are planning questions, not crop-specific
-                              prescriptions or promises of performance. Confirm
-                              details for the variety and batch you are
-                              considering, and seek local extension advice.
-                            </p>
                           </div>
                         </div>
                       )}

@@ -9,7 +9,6 @@ import {
   ClipboardCheck,
   Layers,
   MapPin,
-  Microscope,
   Sprout,
   Users,
 } from "lucide-react";
@@ -222,66 +221,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="overflow-hidden bg-primary py-16 text-white md:py-20">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="mx-auto mb-10 max-w-2xl text-center">
-              <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-secondary">
-                From propagation to planting
-              </p>
-              <h2 className="mb-3 font-serif text-3xl font-bold text-white md:text-4xl">
-                A thoughtful start for your farm
-              </h2>
-              <p className="text-lg leading-relaxed text-primary-foreground/80">
-                Explore our planting materials and practical resources as you
-                prepare for your next growing season.
-              </p>
-            </div>
-
-            <ol className="mx-auto grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-3">
-              {[
-                {
-                  icon: Microscope,
-                  title: "Tissue culture",
-                  description:
-                    "Our planting materials are produced using tissue culture technology.",
-                },
-                {
-                  icon: Sprout,
-                  title: "Choose your crop",
-                  description:
-                    "Review the crops and varieties shown in our current catalogue.",
-                },
-                {
-                  icon: ClipboardCheck,
-                  title: "Plan with care",
-                  description:
-                    "Pair crop-specific guidance with current local weather information.",
-                },
-              ].map(({ icon: Icon, title, description }, index) => (
-                <li
-                  key={title}
-                  className="rounded-2xl border border-white/15 bg-white/5 p-6"
-                >
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-amber-300">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="text-sm font-bold uppercase tracking-wider text-amber-300">
-                      Step {index + 1}
-                    </span>
-                  </div>
-                  <h3 className="mb-2 font-serif text-xl font-bold text-white">
-                    {title}
-                  </h3>
-                  <p className="leading-relaxed text-primary-foreground/80">
-                    {description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
         {/* Crop Showcase */}
         <section className="py-24 bg-white">
           <div className="container mx-auto px-4 md:px-6">
@@ -335,8 +274,8 @@ export default function Home() {
               Planning your next planting?
             </h2>
             <p className="text-base md:text-xl text-primary-foreground/90 max-w-2xl mx-auto mb-6 md:mb-10 leading-relaxed">
-              Share your crop, variety, county, and timing with our team to
-              check current availability and next steps.
+              Share your crop, variety, and county with our team to check
+              current availability and next steps.
             </p>
             <Link
               href="/contact"

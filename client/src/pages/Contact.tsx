@@ -7,8 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowUpRight, Mail, Sprout } from "lucide-react";
 import PageHeader from "@/components/sections/PageHeader";
 import PurchaseJourney from "@/components/sections/PurchaseJourney";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { toNestErrors } from "@hookform/resolvers";
+import { useForm, type FieldError, type Resolver } from "react-hook-form";
 import * as z from "zod";
 import { useState, useEffect, useRef } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -23,55 +23,107 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { KENYA_COUNTIES } from "@shared/counties";
+import { cropOptions } from "./Crops";
 
-const formSchema = z.object({
-  name: z
-    .string()
-    .min(2, "Name must be at least 2 characters")
-    .max(100, "Name must be 100 characters or fewer"),
-  email: z
-    .string()
-    .email("Invalid email address")
-    .max(254, "Email address must be 254 characters or fewer"),
-  crop: z.string().max(100, "Crop name must be 100 characters or fewer"),
-  variety: z.string().max(100, "Variety name must be 100 characters or fewer"),
-  county: z.string().max(100, "County must be 100 characters or fewer"),
-  plantingPeriod: z
-    .string()
-    .max(120, "Planting period must be 120 characters or fewer"),
-  quantity: z
-    .string()
-    .regex(/^\d{0,7}$/, "Enter a whole number of plants (up to 7 digits)"),
-  message: z
-    .string()
-    .min(10, "Message must be at least 10 characters")
-    .max(3000, "Message must be 3,000 characters or fewer"),
-  consent: z.boolean().refine((value) => value, {
-    message: "Please agree to the privacy notice before sending.",
-  }),
-  website: z.string().max(200).optional(),
-});
+const formSchema = z
+  .object({
+    name: z
+      .string()
+      .min(2, "Name must be at least 2 characters")
+      .max(100, "Name must be 100 characters or fewer"),
+    email: z
+      .string()
+      .email("Invalid email address")
+      .max(254, "Email address must be 254 characters or fewer"),
+    phone: z
+      .string()
+      .trim()
+      .max(40, "Phone number must be 40 characters or fewer"),
+    crop: z.string().max(100, "Crop name must be 100 characters or fewer"),
+    variety: z
+      .string()
+      .max(100, "Variety name must be 100 characters or fewer"),
+    county: z.string().max(100, "County must be 100 characters or fewer"),
+    message: z
+      .string()
+      .min(10, "Message must be at least 10 characters")
+      .max(3000, "Message must be 3,000 characters or fewer"),
+    consent: z.boolean().refine((value) => value, {
+      message: "Please agree to the privacy notice before sending.",
+    }),
+    website: z.string().max(200).optional(),
+  })
+  .superRefine((values, context) => {
+    const selectedCrop = cropOptions.find((crop) => crop.name === values.crop);
+
+    if (values.crop && !selectedCrop) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Select a crop from the list.",
+        path: ["crop"],
+      });
+    }
+
+    if (
+      values.variety &&
+      !selectedCrop?.varieties.some((variety) => variety === values.variety)
+    ) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Choose a variety listed for the selected crop.",
+        path: ["variety"],
+      });
+    }
+  });
+
+type ContactFormValues = z.infer<typeof formSchema>;
+
+const contactFormResolver: Resolver<ContactFormValues> = async (
+  values,
+  _context,
+  options
+) => {
+  const result = await formSchema.safeParseAsync(values);
+
+  if (result.success) {
+    return { values: result.data, errors: {} };
+  }
+
+  const errors: Record<string, FieldError> = {};
+  for (const issue of result.error.issues) {
+    const fieldPath = issue.path.join(".");
+    if (!errors[fieldPath]) {
+      errors[fieldPath] = { type: issue.code, message: issue.message };
+    }
+  }
+
+  return { values: {}, errors: toNestErrors(errors, options) };
+};
 
 export default function Contact() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submissionKey = useRef(crypto.randomUUID());
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const form = useForm<ContactFormValues>({
+    resolver: contactFormResolver,
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
       crop: "",
       variety: "",
       county: "",
-      plantingPeriod: "",
-      quantity: "",
       message: "",
       consent: false,
       website: "",
     },
   });
+  const selectedCropName = form.watch("crop");
+  const selectedCropOption = cropOptions.find(
+    (option) => option.name === selectedCropName
+  );
 
   // Prefill the enquiry form or scroll to a requested Contact section.
   const formRef = useRef<HTMLDivElement | null>(null);
@@ -99,19 +151,26 @@ export default function Contact() {
     if (message) {
       form.setValue("message", message);
     }
-    if (crop) {
-      form.setValue("crop", crop);
+    const selectedCrop = cropOptions.find((option) => option.name === crop);
+    const selectedVariety = selectedCrop?.varieties.find(
+      (option) => option === variety
+    );
+
+    if (selectedCrop) {
+      form.setValue("crop", selectedCrop.name);
     }
-    if (variety) {
-      form.setValue("variety", variety);
+    if (selectedVariety) {
+      form.setValue("variety", selectedVariety);
     }
     if (county) {
-      form.setValue("county", county);
+      if (KENYA_COUNTIES.some((countyName) => countyName === county)) {
+        form.setValue("county", county);
+      }
     }
-    if (!message && (crop || variety)) {
-      const interest = variety
-        ? `${variety}${crop ? ` (${crop})` : ""}`
-        : crop;
+    if (!message && selectedCrop) {
+      const interest = selectedVariety
+        ? `${selectedVariety} (${selectedCrop.name})`
+        : selectedCrop.name;
       form.setValue(
         "message",
         `I'm interested in ${interest}. Please share availability and growing guidance.`
@@ -132,8 +191,8 @@ export default function Contact() {
           const focusEl = message || crop || variety
             ? formRef.current.querySelector<HTMLTextAreaElement>("textarea")
             : county
-              ? formRef.current.querySelector<HTMLInputElement>(
-                  'input[name="county"]'
+              ? formRef.current.querySelector<HTMLSelectElement>(
+                  'select[name="county"]'
                 )
               : formRef.current.querySelector<HTMLInputElement>("input");
           focusEl?.focus();
@@ -146,15 +205,13 @@ export default function Contact() {
     }
   }, [form]);
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: ContactFormValues) {
     setIsSubmitting(true);
     const message = [
       values.crop && `Crop: ${values.crop}`,
       values.variety && `Variety: ${values.variety}`,
+      values.phone && `Preferred phone number: ${values.phone}`,
       values.county && `County: ${values.county}`,
-      values.plantingPeriod &&
-        `Preferred planting period: ${values.plantingPeriod}`,
-      values.quantity && `Estimated quantity: ${values.quantity}`,
       `Message:\n${values.message}`,
     ]
       .filter(Boolean)
@@ -243,9 +300,8 @@ export default function Contact() {
                   Have a crop or planting-material question?
                 </h2>
                 <p className="text-lg leading-relaxed text-muted-foreground">
-                  Whether you’re exploring tissue culture plants or planning an
-                  order, send us a note. We’ll be happy to help you find the right
-                  place to start.
+                  Tell us the crop or variety, your county, and what you’re
+                  planning. We’ll follow up by email with relevant next steps.
                 </p>
               </div>
 
@@ -269,35 +325,6 @@ export default function Contact() {
                 </CardContent>
               </Card>
 
-              <div className="rounded-2xl border border-border/70 bg-muted/30 p-6 md:p-7">
-                <h3 className="mb-3 font-serif text-xl font-bold text-primary">
-                  Step 4: Confirm details before payment
-                </h3>
-                <p className="mb-4 leading-relaxed text-muted-foreground">
-                  Product availability, pricing, lead times, and delivery or
-                  collection arrangements can change. Ask the team for written
-                  confirmation before making payment.
-                </p>
-                <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">
-                  <li>
-                    Confirm crop, variety, quantity, current price, and
-                    availability or lead time.
-                  </li>
-                  <li>
-                    Ask for applicable seed-class, certification, or batch
-                    information for the product offered.
-                  </li>
-                  <li>
-                    Agree delivery or collection charges, handling details,
-                    and the terms for changes, cancellations, or damaged
-                    material.
-                  </li>
-                </ul>
-                <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                  This website accepts enquiries only; it does not confirm
-                  orders or take payment.
-                </p>
-              </div>
             </div>
 
             <div
@@ -313,14 +340,18 @@ export default function Contact() {
                   Send us a message
                 </h2>
                 <p className="text-muted-foreground">
-                  Our team will reply by email. Timing can vary; include your
-                  county, quantity, and intended planting period to help us
-                  respond with relevant next steps.
+                  Required: your name, email, and a short message. Crop,
+                  variety, county, and phone number are optional but help us
+                  give a more useful reply.
                 </p>
               </div>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <fieldset className="space-y-4">
+                    <legend className="mb-1 text-sm font-bold text-primary">
+                      Your contact details
+                    </legend>
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <FormField
                       control={form.control}
                       name="name"
@@ -353,16 +384,63 @@ export default function Contact() {
                     />
                     <FormField
                       control={form.control}
+                      name="phone"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Phone number (optional)</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="tel"
+                              autoComplete="tel"
+                              inputMode="tel"
+                              placeholder="If you prefer a phone follow-up"
+                              maxLength={40}
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormDescription>
+                            We’ll use it only to follow up about this enquiry.
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    </div>
+                  </fieldset>
+
+                  <fieldset className="space-y-4">
+                    <legend className="mb-1 text-sm font-bold text-primary">
+                      What are you planning?
+                    </legend>
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <FormField
+                      control={form.control}
                       name="crop"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Crop of interest</FormLabel>
+                          <FormLabel>Crop of interest (optional)</FormLabel>
                           <FormControl>
-                            <Input
-                              placeholder="e.g. Tissue Culture Bananas"
-                              maxLength={100}
+                            <select
+                              className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground"
                               {...field}
-                            />
+                              onChange={(event) => {
+                                const cropChanged =
+                                  event.currentTarget.value !== field.value;
+                                field.onChange(event);
+                                if (cropChanged) {
+                                  form.setValue("variety", "", {
+                                    shouldDirty: true,
+                                  });
+                                }
+                              }}
+                            >
+                              <option value="">Select a crop</option>
+                              {cropOptions.map((option) => (
+                                <option key={option.name} value={option.name}>
+                                  {option.name}
+                                </option>
+                              ))}
+                            </select>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -375,11 +453,22 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel>Variety (optional)</FormLabel>
                           <FormControl>
-                            <Input
-                              placeholder="e.g. Grand Nain"
-                              maxLength={100}
+                            <select
+                              className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground disabled:cursor-not-allowed disabled:opacity-60"
+                              disabled={!selectedCropOption}
                               {...field}
-                            />
+                            >
+                              <option value="">
+                                {selectedCropOption
+                                  ? "Select a variety"
+                                  : "Select a crop first"}
+                              </option>
+                              {selectedCropOption?.varieties.map((variety) => (
+                                <option key={variety} value={variety}>
+                                  {variety}
+                                </option>
+                              ))}
+                            </select>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -392,57 +481,25 @@ export default function Contact() {
                         <FormItem>
                           <FormLabel>County</FormLabel>
                           <FormControl>
-                            <Input
+                            <select
                               autoComplete="address-level1"
-                              placeholder="e.g. Kirinyaga"
-                              maxLength={100}
+                              className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground"
                               {...field}
-                            />
+                            >
+                              <option value="">Select a county (optional)</option>
+                              {KENYA_COUNTIES.map((countyName) => (
+                                <option key={countyName} value={countyName}>
+                                  {countyName}
+                                </option>
+                              ))}
+                            </select>
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <FormField
-                      control={form.control}
-                      name="quantity"
-                      render={({ field }) => (
-                        <FormItem className="sm:col-span-2">
-                          <FormLabel>
-                            Estimated quantity of plants (optional)
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              type="number"
-                              min="1"
-                              max="9999999"
-                              inputMode="numeric"
-                              placeholder="Enter a whole number"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="plantingPeriod"
-                      render={({ field }) => (
-                        <FormItem className="sm:col-span-2">
-                          <FormLabel>Preferred planting period (optional)</FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="e.g. within the next three months"
-                              maxLength={120}
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+                    </div>
+                  </fieldset>
 
                   <FormField
                     control={form.control}
@@ -452,8 +509,8 @@ export default function Contact() {
                         <FormLabel>How can we help?</FormLabel>
                         <FormControl>
                           <Textarea
-                            placeholder="Tell us a little about what you need..."
-                            className="min-h-[150px] resize-y"
+                            placeholder="For example: I’m interested in [crop/variety] in [county]. Please share current availability and relevant growing details."
+                            className="min-h-32 resize-y"
                             maxLength={3000}
                             {...field}
                           />

@@ -1,5 +1,6 @@
 import { Sprout } from "lucide-react";
 import type { ImgHTMLAttributes } from "react";
+import { useEffect, useState } from "react";
 import { useDataSaver } from "@/contexts/DataSaverContext";
 import { cn } from "@/lib/utils";
 
@@ -15,12 +16,19 @@ export default function DataSaverImage({
   ...imageProps
 }: DataSaverImageProps) {
   const { enabled } = useDataSaver();
+  const [imageFailed, setImageFailed] = useState(false);
 
-  if (enabled) {
+  useEffect(() => {
+    setImageFailed(false);
+  }, [src]);
+
+  if (enabled || imageFailed) {
     return (
       <div
-        role={alt ? "img" : undefined}
-        aria-label={alt || undefined}
+        role="img"
+        aria-label={
+          imageFailed ? `Image unavailable: ${alt}` : alt || "Image hidden by data saver"
+        }
         aria-hidden={alt ? undefined : true}
         className={cn(
           "flex items-center justify-center bg-accent text-primary",
@@ -32,5 +40,16 @@ export default function DataSaverImage({
     );
   }
 
-  return <img {...imageProps} src={src} alt={alt} className={className} />;
+  return (
+    <img
+      {...imageProps}
+      src={src}
+      alt={alt}
+      className={className}
+      onError={(event) => {
+        imageProps.onError?.(event);
+        setImageFailed(true);
+      }}
+    />
+  );
 }

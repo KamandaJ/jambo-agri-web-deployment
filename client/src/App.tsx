@@ -1,5 +1,6 @@
 import { Switch, Route, useLocation } from "wouter";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { WifiOff } from "lucide-react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -22,6 +23,42 @@ function ScrollToTop() {
   }, [location]);
 
   return null;
+}
+
+function ConnectionStatus() {
+  const [isOnline, setIsOnline] = useState(
+    () => typeof navigator === "undefined" || navigator.onLine
+  );
+
+  useEffect(() => {
+    const handleOnline = () => setIsOnline(true);
+    const handleOffline = () => setIsOnline(false);
+
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
+    return () => {
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
+
+  if (isOnline) return null;
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-x-0 top-16 z-[60] border-b border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow-sm md:top-20"
+    >
+      <div className="container mx-auto flex items-start gap-2">
+        <WifiOff aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+        <p>
+          You’re offline. Cached pages may still be available, but enquiries
+          can only be sent after your connection returns.
+        </p>
+      </div>
+    </div>
+  );
 }
 
 function Router() {
@@ -59,6 +96,7 @@ function App() {
           </a>
           <ScrollToTop />
           <Toaster />
+          <ConnectionStatus />
           <Router />
         </TooltipProvider>
       </QueryClientProvider>

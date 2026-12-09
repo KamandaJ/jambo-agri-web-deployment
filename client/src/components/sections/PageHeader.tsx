@@ -42,7 +42,7 @@ export default function PageHeader({
           isCentered ? "text-center" : ""
         }`}
       >
-        <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-secondary">
+        <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-primary-foreground/90">
           {eyebrow}
         </p>
         <h1

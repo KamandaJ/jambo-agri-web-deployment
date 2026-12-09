@@ -16,7 +16,7 @@ const steps = [
   },
   {
     title: "Enquire",
-    description: "Share your location, timing, and quantity.",
+    description: "Share your crop, variety, and county.",
     icon: ClipboardList,
     href: "/contact",
   },
